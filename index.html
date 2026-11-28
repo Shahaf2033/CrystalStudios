@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-[76px] dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrystalStudios | Minecraft Craft, Discord Bots &amp; Web Engineering</title>
+  <meta name="description"
+    content="Custom Minecraft skins, 1.8+ texture packs, server setups, Discord bots, modern websites, and PC optimization by CrystalStudios.">
+
+  <!-- Typography: Geist & Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            studio: {
+              bg: '#09090B',
+              surface: '#111113',
+              hover: '#18181B',
+              ice: '#7DD3FC',
+              discord: '#5865F2'
+            }
+          },
+          fontFamily: {
+            sans: ['"Geist"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js r128 UMD -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    html, body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: "Geist", system-ui, -apple-system, sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .canvas-interactive {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    .canvas-interactive:active {
+      cursor: grabbing;
+    }
+
+    .btn-press:active {
+      transform: scale(0.985);
+    }
+
+    :focus-visible {
+      outline: 2px solid #7DD3FC;
+      outline-offset: 2px;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 36s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-studio-bg text-zinc-100 antialiased selection:bg-white selection:text-zinc-950 min-h-[100dvh] flex flex-col overflow-x-hidden">
+
+  <!-- =====================================================================
+       NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 h-16 bg-studio-bg/90 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
+
+      <!-- Clean Brand Mark -->
+      <a href="#" class="inline-flex items-center gap-2.5 shrink-0 group" aria-label="CrystalStudios Home">
+        <svg class="w-5 h-5 text-studio-ice transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L20 9.5L12 22L4 9.5L12 2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+          <path d="M4 9.5H20M12 2V22" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.55" />
+        </svg>
+        <span class="font-semibold text-[15px] tracking-tight text-white">CrystalStudios</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-zinc-400" aria-label="Primary">
+        <a href="#studio-3d" class="hover:text-white transition-colors whitespace-nowrap">3D Lab</a>
+        <a href="#services" class="hover:text-white transition-colors whitespace-nowrap">Services</a>
+        <a href="#bundles" class="hover:text-white transition-colors whitespace-nowrap">Bundles</a>
+        <a href="#showcase" class="hover:text-white transition-colors whitespace-nowrap">Work</a>
+        <a href="#how-to-order" class="hover:text-white transition-colors whitespace-nowrap">Process</a>
+        <a href="#faq" class="hover:text-white transition-colors whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <!-- Right Cluster -->
+      <div class="hidden md:flex items-center gap-3 shrink-0">
+        <button id="header-estimate-btn" type="button"
+          class="hidden items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/15 text-xs font-mono text-zinc-200 hover:border-white/30 transition-colors">
+          <span id="header-estimate-label">0 items</span>
+        </button>
+
+        <a href="https://discord.gg/Ahed6Cbqpu" target="_blank" rel="noopener noreferrer"
+          class="discord-btn-link btn-press inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white text-[13px] font-medium transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+          </svg>
+          <span>Join Discord</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button"
+        class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900"
+        aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <i id="menu-icon-open" class="ph ph-list text-xl"></i>
+        <i id="menu-icon-close" class="ph ph-x text-xl hidden"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-nav" class="hidden md:hidden border-b border-white/[0.08] bg-studio-bg px-4 py-4 space-y-1">
+      <a href="#studio-3d" class="mobile-nav-link block py-2 px-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white">3D Lab</a>
+      <a href="#services" class="mobile-nav-link block py-2 px-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white">Services</a>
+      <a href="#bundles" class="mobile-nav-link block py-2 px-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white">Bundles</a>
+      <a href="#showcase" class="mobile-nav-link block py-2 px-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white">Work</a>
+      <a href="#how-to-order" class="mobile-nav-link block py-2 px-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white">Process</a>
+      <a href="#faq" class="mobile-nav-link block py-2 px-3 rounded-lg text-sm text-zinc-300 hover:bg-zinc-900 hover:text-white">FAQ</a>
+      <div class="pt-3">
+        <a href="https://discord.gg/Ahed6Cbqpu" target="_blank" rel="noopener noreferrer"
+          class="discord-btn-link w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#5865F2] text-white text-sm font-medium">
+          <span>Join Discord</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ===================================================================
+         HERO: ASYMMETRIC SPLIT + FRAMELESS 3D CRYSTAL ARTIFACT
+         =================================================================== -->
+    <section class="pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-6">
+            <p class="text-xs font-mono text-zinc-400 mb-5">
+              Commissions open &nbsp;|&nbsp; 24-48h standard turnaround
+            </p>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[48px] font-semibold tracking-[-0.035em] text-white leading-[1.08]">
+              Custom builds for Minecraft, Discord &amp; the web.
+            </h1>
+
+            <p class="mt-5 text-base text-zinc-400 leading-relaxed max-w-lg">
+              Custom skins, 1.8+ texture packs, server setups, bots, websites, and system optimization built directly to spec.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#services"
+                class="btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-medium transition-colors whitespace-nowrap">
+                <span>View Services</span>
+                <i class="ph ph-arrow-down text-base"></i>
+              </a>
+              <a href="#studio-3d"
+                class="btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-studio-surface hover:bg-studio-hover border border-white/[0.12] text-zinc-200 text-sm font-medium transition-colors whitespace-nowrap">
+                <span>Open 3D Lab</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Frameless 3D Interactive Canvas -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative w-full h-[340px] sm:h-[400px] lg:h-[440px]">
+              <canvas id="hero-3d-canvas" class="w-full h-full block canvas-interactive"
+                aria-label="Interactive 3D CrystalStudios geometry"></canvas>
+            </div>
+
+            <!-- Quiet Mode Switcher tucked cleanly below 3D canvas -->
+            <div class="mt-2 flex items-center justify-between gap-4 border-t border-white/[0.06] pt-3">
+              <div class="flex items-center gap-1" role="tablist" aria-label="3D model selector">
+                <button type="button" data-hero-model="core" role="tab" aria-selected="true"
+                  class="hero-model-btn px-2.5 py-1 rounded-md text-xs font-mono bg-white/10 text-white transition-colors">
+                  Crystal
+                </button>
+                <button type="button" data-hero-model="voxel" role="tab" aria-selected="false"
+                  class="hero-model-btn px-2.5 py-1 rounded-md text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+                  Voxel
+                </button>
+                <button type="button" data-hero-model="terrain" role="tab" aria-selected="false"
+                  class="hero-model-btn px-2.5 py-1 rounded-md text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+                  Mesh
+                </button>
+              </div>
+              <span class="text-[11px] font-mono text-zinc-500">Drag to rotate</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TECH STACK STRIP (Single Marquee)
+         =================================================================== -->
+    <section class="border-b border-white/[0.08] py-4 overflow-hidden bg-studio-surface/40 marquee-wrap"
+      aria-label="Platforms and technologies">
+      <div class="marquee-track items-center gap-14 px-6">
+        <img src="https://cdn.simpleicons.org/discord/71717a" alt="Discord" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/python/71717a" alt="Python" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/threedotjs/71717a" alt="Three.js" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/react/71717a" alt="React" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/tailwindcss/71717a" alt="Tailwind CSS" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/nodedotjs/71717a" alt="Node.js" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/typescript/71717a" alt="TypeScript" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <img src="https://cdn.simpleicons.org/nvidia/71717a" alt="NVIDIA" class="h-4 w-auto opacity-75 hover:opacity-100 transition-opacity">
+        <!-- Seamless Repeat -->
+        <img src="https://cdn.simpleicons.org/discord/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/python/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/threedotjs/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/react/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/tailwindcss/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/nodedotjs/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/typescript/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+        <img src="https://cdn.simpleicons.org/nvidia/71717a" alt="" aria-hidden="true" class="h-4 w-auto opacity-75">
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE 3D LAB WORKBENCH (Skin Rig + PvP Sword)
+         =================================================================== -->
+    <section id="studio-3d" class="py-16 lg:py-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Interactive 3D Preview
+            </h2>
+            <p class="mt-2 text-sm text-zinc-400 max-w-xl">
+              Load any Java username, inspect hand-shaded presets, or switch to the 3D PvP sword inspector before ordering.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-lg bg-studio-surface border border-white/[0.08] shrink-0" role="tablist"
+            aria-label="3D Studio Mode">
+            <button type="button" data-lab-mode="skin" role="tab" aria-selected="true"
+              class="lab-mode-btn px-3.5 py-1.5 rounded-md text-xs font-medium bg-white text-zinc-950 transition-colors">
+              3D Skin Rig
+            </button>
+            <button type="button" data-lab-mode="sword" role="tab" aria-selected="false"
+              class="lab-mode-btn px-3.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              3D PvP Sword
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified 2-Pane Workbench Container -->
+        <div class="rounded-xl border border-white/[0.1] bg-studio-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+          <!-- Left Viewport -->
+          <div class="lg:col-span-7 bg-[#0A0A0C] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col">
+            <div class="px-4 py-3 border-b border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+              <span id="skin-active-name" class="text-xs font-mono text-zinc-300 truncate">Preset: Cyber Knight</span>
+              <div class="flex items-center gap-1.5">
+                <button id="skin-layer-btn" type="button" aria-pressed="true"
+                  class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/10 text-white border border-white/10 transition-colors">
+                  Layers: On
+                </button>
+                <button id="skin-cape-btn" type="button" aria-pressed="true"
+                  class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/10 text-white border border-white/10 transition-colors">
+                  Cape: On
+                </button>
+                <button id="sword-glint-btn" type="button" aria-pressed="true"
+                  class="hidden px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/10 text-white border border-white/10 transition-colors">
+                  Glint: On
+                </button>
+                <button id="skin-zoom-out" type="button" aria-label="Zoom out"
+                  class="px-2 py-1 rounded-md text-xs font-mono text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">-</button>
+                <button id="skin-zoom-in" type="button" aria-label="Zoom in"
+                  class="px-2 py-1 rounded-md text-xs font-mono text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">+</button>
+                <button id="skin-reset-cam" type="button"
+                  class="px-2 py-1 rounded-md text-[11px] font-mono text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">Reset</button>
+              </div>
+            </div>
+
+            <div class="relative flex-grow min-h-[380px] sm:min-h-[440px]">
+              <canvas id="skin-3d-canvas" class="w-full h-full block canvas-interactive"
+                aria-label="Interactive 3D Minecraft viewer"></canvas>
+            </div>
+          </div>
+
+          <!-- Right Inspector Panel -->
+          <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-6">
+            <!-- Skin Inspector -->
+            <div id="skin-controls-panel" class="space-y-5">
+              <form id="skin-ign-form" class="space-y-2">
+                <label for="skin-ign-input" class="block text-xs font-medium text-zinc-300">
+                  Load by Minecraft Username (IGN)
+                </label>
+                <div class="flex gap-2">
+                  <input id="skin-ign-input" type="text" maxlength="16" placeholder="Notch, Dream, Technoblade..."
+                    class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-studio-bg border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:border-studio-ice focus:outline-none">
+                  <button id="skin-ign-btn" type="submit"
+                    class="btn-press px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-white/[0.1] text-xs font-medium text-white transition-colors whitespace-nowrap">
+                    Load
+                  </button>
+                </div>
+              </form>
+
+              <div>
+                <div class="text-xs font-medium text-zinc-300 mb-2.5">Studio Presets</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-skin-preset="cyber"
+                    class="skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-white/[0.07] border-white/25 text-white flex items-center gap-2.5">
+                    <canvas data-face-preview="cyber" width="8" height="8"
+                      class="w-8 h-8 rounded border border-white/10 shrink-0" style="image-rendering: pixelated;"></canvas>
+                    <div class="min-w-0">
+                      <div class="font-medium text-xs truncate">Cyber Knight</div>
+                      <div class="text-[11px] font-mono text-zinc-400 truncate">Ice Visor</div>
+                    </div>
+                  </button>
+                  <button type="button" data-skin-preset="emerald"
+                    class="skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20 flex items-center gap-2.5">
+                    <canvas data-face-preview="emerald" width="8" height="8"
+                      class="w-8 h-8 rounded border border-white/10 shrink-0" style="image-rendering: pixelated;"></canvas>
+                    <div class="min-w-0">
+                      <div class="font-medium text-xs truncate">Emerald Warden</div>
+                      <div class="text-[11px] font-mono text-zinc-400 truncate">Rune Plate</div>
+                    </div>
+                  </button>
+                  <button type="button" data-skin-preset="solar"
+                    class="skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20 flex items-center gap-2.5">
+                    <canvas data-face-preview="solar" width="8" height="8"
+                      class="w-8 h-8 rounded border border-white/10 shrink-0" style="image-rendering: pixelated;"></canvas>
+                    <div class="min-w-0">
+                      <div class="font-medium text-xs truncate">Solar Striker</div>
+                      <div class="text-[11px] font-mono text-zinc-400 truncate">Amber Trim</div>
+                    </div>
+                  </button>
+                  <button type="button" data-skin-preset="phantom"
+                    class="skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20 flex items-center gap-2.5">
+                    <canvas data-face-preview="phantom" width="8" height="8"
+                      class="w-8 h-8 rounded border border-white/10 shrink-0" style="image-rendering: pixelated;"></canvas>
+                    <div class="min-w-0">
+                      <div class="font-medium text-xs truncate">Frost Ronin</div>
+                      <div class="text-[11px] font-mono text-zinc-400 truncate">Azure Guard</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-medium text-zinc-300 mb-2">Animation</div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-skin-pose="walk"
+                    class="skin-pose-btn py-1.5 px-2 rounded-md text-xs font-medium bg-white/10 text-white border border-white/20">Walk</button>
+                  <button type="button" data-skin-pose="idle"
+                    class="skin-pose-btn py-1.5 px-2 rounded-md text-xs font-medium bg-studio-bg text-zinc-400 border border-white/[0.08] hover:text-white">Idle</button>
+                  <button type="button" data-skin-pose="wave"
+                    class="skin-pose-btn py-1.5 px-2 rounded-md text-xs font-medium bg-studio-bg text-zinc-400 border border-white/[0.08] hover:text-white">Wave</button>
+                  <button type="button" data-skin-pose="spin"
+                    class="skin-pose-btn py-1.5 px-2 rounded-md text-xs font-medium bg-studio-bg text-zinc-400 border border-white/[0.08] hover:text-white">Spin</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="skin-upload-input"
+                  class="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-lg border border-dashed border-white/15 hover:border-white/35 bg-studio-bg text-zinc-300 hover:text-white text-xs cursor-pointer transition-colors">
+                  <i class="ph ph-upload-simple text-sm"></i>
+                  <span>Upload local 64x64 skin .PNG</span>
+                </label>
+                <input id="skin-upload-input" type="file" accept="image/png" class="sr-only">
+              </div>
+            </div>
+
+            <!-- Sword Inspector -->
+            <div id="sword-controls-panel" class="hidden space-y-5">
+              <div>
+                <div class="text-xs font-medium text-zinc-300 mb-2.5">Blade Palette (16x16 Voxel)</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-sword-theme="crystal"
+                    class="sword-theme-btn p-3 rounded-lg border text-left transition-colors bg-white/[0.07] border-white/25 text-white">
+                    <div class="font-medium text-xs">Crystal Ice</div>
+                    <div class="text-[11px] font-mono text-zinc-400 mt-0.5">Diamond Core</div>
+                  </button>
+                  <button type="button" data-sword-theme="emerald"
+                    class="sword-theme-btn p-3 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20">
+                    <div class="font-medium text-xs">Emerald Fang</div>
+                    <div class="text-[11px] font-mono text-zinc-400 mt-0.5">Jade Edge</div>
+                  </button>
+                  <button type="button" data-sword-theme="solar"
+                    class="sword-theme-btn p-3 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20">
+                    <div class="font-medium text-xs">Solar Gold</div>
+                    <div class="text-[11px] font-mono text-zinc-400 mt-0.5">Amber Hilt</div>
+                  </button>
+                  <button type="button" data-sword-theme="crimson"
+                    class="sword-theme-btn p-3 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20">
+                    <div class="font-medium text-xs">Crimson Ruby</div>
+                    <div class="text-[11px] font-mono text-zinc-400 mt-0.5">Obsidian Guard</div>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-xs font-medium text-zinc-300 mb-2">Blade Length</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-sword-length="short"
+                    class="sword-len-btn py-2 px-3 rounded-lg text-xs font-medium border bg-white/10 text-white border-white/20">
+                    Short PvP (1.8+)
+                  </button>
+                  <button type="button" data-sword-length="classic"
+                    class="sword-len-btn py-2 px-3 rounded-lg text-xs font-medium border bg-studio-bg text-zinc-400 border-white/[0.08] hover:text-white">
+                    Classic Length
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.08]">
+              <button id="skin-order-cta" type="button"
+                class="btn-press w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-medium text-sm transition-colors">
+                <i class="ph ph-plus text-base"></i>
+                <span id="lab-order-cta-label">Add Custom Skin to Estimate (from €2)</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES & PRICING: EDITORIAL HAIRLINE CATALOG
+         =================================================================== -->
+    <section id="services" class="py-16 lg:py-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <div class="max-w-xl">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Services &amp; Starting Rates
+          </h2>
+          <p class="mt-2 text-sm text-zinc-400">
+            Select items to assemble a live estimate and export your brief straight to Discord.
+          </p>
+        </div>
+
+        <!-- Tabs + Search + Sort -->
+        <div class="mt-8 pb-4 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Service categories">
+            <button type="button" role="tab" aria-selected="true" data-filter="all"
+              class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium bg-white text-zinc-950 transition-colors">
+              All (10)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Minecraft"
+              class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              Minecraft (3)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Discord"
+              class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              Discord (2)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Dev"
+              class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              Dev (3)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="PC & Graphics"
+              class="filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              PC &amp; Graphics (2)
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div class="relative">
+              <label for="service-search" class="sr-only">Search services</label>
+              <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+              <input id="service-search" type="search" placeholder="Filter services..."
+                class="w-full sm:w-52 pl-8 pr-3 py-1.5 rounded-lg bg-studio-surface border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:border-studio-ice focus:outline-none">
+            </div>
+
+            <div class="relative">
+              <label for="service-sort" class="sr-only">Sort services</label>
+              <select id="service-sort"
+                class="w-full sm:w-auto appearance-none pl-3 pr-8 py-1.5 rounded-lg bg-studio-surface border border-white/[0.1] text-xs text-zinc-300 focus:border-studio-ice focus:outline-none">
+                <option value="featured">Featured order</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+              <i class="ph ph-caret-down absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none text-xs"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Hairline Catalog Grid (Zero orphan cards) -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 border-l border-white/[0.08]"></div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         STARTER BUNDLES: UNIFIED 3-COLUMN BAND
+         =================================================================== -->
+    <section id="bundles" class="py-16 lg:py-24 border-b border-white/[0.08] bg-studio-surface/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-xl mb-10">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Common Commission Bundles
+          </h2>
+          <p class="mt-2 text-sm text-zinc-400">
+            Add three complementary deliverables to your estimate at once.
+          </p>
+        </div>
+
+        <div id="bundles-grid"
+          class="rounded-xl border border-white/[0.1] bg-studio-surface divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] grid grid-cols-1 lg:grid-cols-3">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SELECTED WORK SHOWCASE
+         =================================================================== -->
+    <section id="showcase" class="py-16 lg:py-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              Recent Deliverables
+            </h2>
+            <p class="mt-2 text-sm text-zinc-400">
+              Sample builds across texture packs, Discord automation, web apps, and latency tuning.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Showcase categories">
+            <button type="button" data-showcase-filter="all" aria-selected="true"
+              class="showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white/10 text-white transition-colors">
+              All
+            </button>
+            <button type="button" data-showcase-filter="Minecraft" aria-selected="false"
+              class="showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              Minecraft
+            </button>
+            <button type="button" data-showcase-filter="Discord" aria-selected="false"
+              class="showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              Discord
+            </button>
+            <button type="button" data-showcase-filter="Development" aria-selected="false"
+              class="showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              Dev
+            </button>
+            <button type="button" data-showcase-filter="Media & PC" aria-selected="false"
+              class="showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors">
+              PC &amp; Media
+            </button>
+          </div>
+        </div>
+
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROCESS & FEEDBACK
+         =================================================================== -->
+    <section id="how-to-order" class="py-16 lg:py-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20">
+
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-10">
+            How Commissioning Works
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="border-t border-white/[0.12] pt-5">
+              <div class="font-mono text-xs text-zinc-500 mb-3">01</div>
+              <h3 class="font-medium text-base text-white">Build your estimate</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                Select services or a bundle above, add optional brief notes, and copy your summary.
+              </p>
+            </div>
+
+            <div class="border-t border-white/[0.12] pt-5">
+              <div class="font-mono text-xs text-zinc-500 mb-3">02</div>
+              <h3 class="font-medium text-base text-white">Open a Discord ticket</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                Join the CrystalStudios server, open a ticket in <code class="font-mono text-zinc-200">#tickets</code>, and paste your brief.
+              </p>
+            </div>
+
+            <div class="border-t border-white/[0.12] pt-5">
+              <div class="font-mono text-xs text-zinc-500 mb-3">03</div>
+              <h3 class="font-medium text-base text-white">Review and ship</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+                We confirm the exact scope, share progress previews for revisions, and hand over full files.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Quotes -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10 border-t border-white/[0.08]">
+          <blockquote>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              &ldquo;Our Paper 1.21 survival server dropped below 15ms tick time right after the optimization pass, and permissions worked out of the box.&rdquo;
+            </p>
+            <footer class="mt-3 text-xs font-mono text-zinc-500">
+              Tobias K. - Network Owner, MC Server Setup
+            </footer>
+          </blockquote>
+          <blockquote>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              &ldquo;The custom 16x PvP pack and matching channel thumbnails gave my relaunch a unified look in under two days.&rdquo;
+            </p>
+            <footer class="mt-3 text-xs font-mono text-zinc-500">
+              Maya R. - Content Creator, Texture Pack &amp; Graphics
+            </footer>
+          </blockquote>
+          <blockquote>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              &ldquo;Automated tournament brackets and ticket verification in one Discord bot saved our staff team hours every weekend.&rdquo;
+            </p>
+            <footer class="mt-3 text-xs font-mono text-zinc-500">
+              Devon L. - Tournament Lead, Custom Discord Bot
+            </footer>
+          </blockquote>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ (2-Column Hairline Accordion)
+         =================================================================== -->
+    <section id="faq" class="py-16 lg:py-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Frequently Asked Questions
+          </h2>
+          <p class="mt-2 text-sm text-zinc-400">
+            Pricing structure, file ownership, supported versions, revisions, and turnaround windows.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a href="https://discord.gg/Ahed6Cbqpu" target="_blank" rel="noopener noreferrer"
+              class="discord-btn-link inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200 hover:text-white underline underline-offset-4">
+              <span>Ask in Discord #tickets</span>
+              <i class="ph ph-arrow-up-right text-sm"></i>
+            </a>
+            <a href="#refund-policy"
+              class="inline-flex items-center gap-1 text-xs font-mono text-zinc-400 hover:text-white underline underline-offset-4">
+              <span>Refund Policy</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="faq-accordion" class="lg:col-span-8 border-t border-white/[0.08] divide-y divide-white/[0.08]"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         REFUND POLICY
+         =================================================================== -->
+    <section id="refund-policy" class="py-16 lg:py-24 bg-studio-surface/30">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Refund Policy
+          </h2>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Clear cancellation and refund terms for digital commissions, custom builds, and optimization services.
+          </p>
+          <p class="mt-4 text-xs font-mono text-zinc-500">
+            Last updated: Nov 2026
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 border-t border-white/[0.08] divide-y divide-white/[0.08]">
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+            <div class="sm:col-span-4 text-sm font-medium text-white">Before Work Begins</div>
+            <p class="sm:col-span-8 text-sm text-zinc-400 leading-relaxed">
+              Full 100% refund if you cancel inside your Discord ticket before any design, configuration, or coding work has started.
+            </p>
+          </div>
+
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+            <div class="sm:col-span-4 text-sm font-medium text-white">Work in Progress</div>
+            <p class="sm:col-span-8 text-sm text-zinc-400 leading-relaxed">
+              If cancelled after previews or partial drafts have been produced, a partial refund is calculated based on the remaining uncompleted scope.
+            </p>
+          </div>
+
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+            <div class="sm:col-span-4 text-sm font-medium text-white">Delivered Digital Files</div>
+            <p class="sm:col-span-8 text-sm text-zinc-400 leading-relaxed">
+              Once final digital deliverables (skins, texture packs, server setups, bot source code, websites, or graphics) are approved and handed over, orders are non-refundable.
+            </p>
+          </div>
+
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+            <div class="sm:col-span-4 text-sm font-medium text-white">Defects &amp; Missed Deadlines</div>
+            <p class="sm:col-span-8 text-sm text-zinc-400 leading-relaxed">
+              If a delivered build does not match your agreed ticket specs or misses a confirmed deadline without notice, we will fix the issue at no extra charge or issue an appropriate refund.
+            </p>
+          </div>
+
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+            <div class="sm:col-span-4 text-sm font-medium text-white">Dispute Resolution</div>
+            <p class="sm:col-span-8 text-sm text-zinc-400 leading-relaxed">
+              Always open a message in your ticket first if something is not right. Filing an unauthorized chargeback voids active support and license access.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FLOATING ORDER ESTIMATOR
+       ===================================================================== -->
+  <aside id="estimator-panel"
+    class="fixed bottom-0 left-0 right-0 sm:bottom-5 sm:right-5 sm:left-auto sm:w-[420px] z-50 transition-all duration-300 transform translate-y-32 opacity-0 pointer-events-none"
+    aria-label="Order Estimator">
+
+    <div class="bg-[#121215]/95 backdrop-blur-xl border border-white/15 rounded-t-xl sm:rounded-xl shadow-2xl overflow-hidden text-zinc-200">
+      <!-- Expandable Drawer -->
+      <div id="estimator-drawer"
+        class="max-h-0 overflow-y-auto transition-all duration-300 ease-in-out border-b border-white/[0.08] bg-studio-bg/90">
+        <div class="p-4 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+            <span class="text-xs font-mono text-zinc-400">Selected items</span>
+            <button id="estimator-clear-btn" type="button"
+              class="text-xs text-rose-400 hover:text-rose-300 transition-colors">
+              Clear all
+            </button>
+          </div>
+
+          <ul id="estimator-items-list" class="space-y-1.5 text-sm max-h-40 overflow-y-auto pr-1"></ul>
+
+          <div class="pt-2 border-t border-white/[0.08] space-y-2.5">
+            <label class="flex items-center justify-between gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+              <span class="flex items-center gap-2">
+                <input id="estimator-priority-check" type="checkbox"
+                  class="w-3.5 h-3.5 rounded border-zinc-600 bg-zinc-900 text-white focus:ring-0">
+                <span>Request 24h Priority Queue</span>
+              </span>
+              <span class="font-mono text-[11px] text-zinc-500">Noted in brief</span>
+            </label>
+
+            <div>
+              <label for="estimator-notes-input" class="block text-[11px] font-mono text-zinc-400 mb-1">
+                Project Notes (optional)
+              </label>
+              <textarea id="estimator-notes-input" rows="2" placeholder="Colors, MC version, bot commands..."
+                class="w-full px-3 py-2 rounded-lg bg-studio-surface border border-white/[0.1] text-xs text-white placeholder-zinc-500 focus:border-studio-ice focus:outline-none resize-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar -->
+      <div class="p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="estimator-toggle-drawer" type="button"
+            class="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/10 transition-colors flex items-center justify-center shrink-0"
+            aria-expanded="false" aria-controls="estimator-drawer" title="Toggle estimate details">
+            <i id="drawer-chevron" class="ph ph-caret-up text-sm transition-transform duration-200"></i>
+          </button>
+
+          <div class="min-w-0">
+            <div class="text-[11px] font-mono text-zinc-400">
+              <span id="estimator-count-badge">0 items</span>
+            </div>
+            <div class="font-semibold text-base text-white tabular-nums leading-tight truncate">
+              <span id="estimator-total-display">~€0</span>
+              <span class="text-[11px] font-normal text-zinc-500 ml-1">est.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="estimator-copy-btn" type="button"
+            class="btn-press inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-medium transition-colors whitespace-nowrap">
+            <i class="ph ph-copy text-sm"></i>
+            <span id="copy-btn-text">Copy Brief</span>
+          </button>
+
+          <a href="https://discord.gg/Ahed6Cbqpu" target="_blank" rel="noopener noreferrer"
+            class="discord-btn-link btn-press inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#5865F2] hover:bg-[#4752c4] text-white text-xs font-medium transition-colors whitespace-nowrap">
+            <span>Discord</span>
+            <i class="ph ph-arrow-up-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-white/[0.08] py-10 bg-studio-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-zinc-500">
+      <div class="flex items-center gap-2.5 text-zinc-300">
+        <svg class="w-4 h-4 text-studio-ice" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L20 9.5L12 22L4 9.5L12 2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+        </svg>
+        <span class="font-medium text-white">CrystalStudios</span>
+        <span>·</span>
+        <span>© <span id="current-year">2026</span></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="#studio-3d" class="hover:text-zinc-200 transition-colors">3D Lab</a>
+        <a href="#services" class="hover:text-zinc-200 transition-colors">Services</a>
+        <a href="#bundles" class="hover:text-zinc-200 transition-colors">Bundles</a>
+        <a href="#showcase" class="hover:text-zinc-200 transition-colors">Work</a>
+        <a href="#faq" class="hover:text-zinc-200 transition-colors">FAQ</a>
+        <a href="#refund-policy" class="hover:text-zinc-200 transition-colors">Refund Policy</a>
+        <a href="https://discord.gg/Ahed6Cbqpu" target="_blank" rel="noopener noreferrer"
+          class="discord-btn-link text-zinc-300 hover:text-white transition-colors">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast-message" role="status" aria-live="polite"
+    class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-2 z-50 px-4 py-2 rounded-lg bg-zinc-900 border border-white/15 text-zinc-100 font-medium text-xs shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap">
+    <i class="ph ph-check text-studio-ice text-sm"></i>
+    <span id="toast-text">Updated</span>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="bg-studio-surface border border-white/15 rounded-xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div id="detail-modal-media" class="hidden w-full h-52 bg-studio-bg overflow-hidden border-b border-white/[0.08]">
+        <img id="detail-modal-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="detail-modal-badge" class="block text-xs font-mono text-zinc-400 mb-1.5"></span>
+            <h3 id="detail-modal-title" class="font-semibold text-lg text-white"></h3>
+          </div>
+          <button id="detail-modal-close" type="button" aria-label="Close modal"
+            class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+            <i class="ph ph-x text-lg"></i>
+          </button>
+        </div>
+
+        <p id="detail-modal-desc" class="mt-3 text-sm text-zinc-400 leading-relaxed"></p>
+
+        <div class="mt-5 pt-4 border-t border-white/[0.08]">
+          <div class="text-xs font-mono text-zinc-500 mb-2.5">Deliverables</div>
+          <ul id="detail-modal-list" class="space-y-2 text-sm text-zinc-200"></ul>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
+          <div id="detail-modal-meta" class="text-xs font-mono text-zinc-400"></div>
+          <button id="detail-modal-action" type="button"
+            class="btn-press px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-medium text-xs transition-colors">
+            Add to Estimate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Fallback Modal -->
+  <div id="copy-fallback-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog"
+    aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-studio-surface border border-white/15 rounded-xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <h3 id="modal-title" class="font-semibold text-base text-white">Order Summary Ready</h3>
+        <button type="button" onclick="closeCopyFallbackModal()"
+          class="text-zinc-400 hover:text-white p-1 rounded-lg" aria-label="Close modal">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+      <p class="mt-3 text-xs text-zinc-400">
+        Copy the brief below and paste it directly into your Discord ticket:
+      </p>
+      <textarea id="copy-fallback-textarea" readonly rows="8"
+        class="mt-3 w-full p-3 rounded-lg bg-studio-bg border border-white/[0.1] text-zinc-200 font-mono text-xs focus:border-studio-ice focus:outline-none select-all"></textarea>
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <span class="text-[11px] text-zinc-500 font-mono">Ctrl+C / Cmd+C to copy</span>
+        <button type="button" onclick="closeCopyFallbackModal()"
+          class="px-4 py-2 rounded-lg bg-white text-zinc-950 font-medium text-xs">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT
+       ===================================================================== -->
+  <script>
+    const DISCORD_INVITE_URL = "https://discord.gg/Ahed6Cbqpu";
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const SERVICES_DATA = [
+      {
+        id: "mc-skin",
+        name: "Custom Minecraft Skin",
+        category: "Minecraft",
+        price: 2,
+        from: true,
+        turnaround: "24h",
+        deliverables: [
+          "64x64 HD shaded PNG ready for Java & Bedrock",
+          "Custom 3D outer layer (hat, visor, cape cloak)",
+          "Up to 2 color/shading revision passes"
+        ],
+        description: "Hand-shaded skins with personalized accessories and crisp 3D outer-layer depth."
+      },
+      {
+        id: "mc-texture-pack",
+        name: "Minecraft 1.8+ Texture Pack",
+        category: "Minecraft",
+        price: 4,
+        from: true,
+        turnaround: "24-48h",
+        deliverables: [
+          "Short swords, custom armor & crisp HUD/GUI",
+          "Low-fire, clear water & custom skybox options",
+          "FPS-friendly pack.mcmeta & zip bundle"
+        ],
+        description: "Custom PvP overlays, item textures, skyboxes, and clean UI themes tuned for high FPS."
+      },
+      {
+        id: "mc-server-setup",
+        name: "Setting Up Minecraft Server",
+        category: "Minecraft",
+        price: 13,
+        from: false,
+        turnaround: "24-48h",
+        deliverables: [
+          "Paper/Purpur engine tuning for 20 TPS stability",
+          "LuckPerms ranks, Essentials & core plugin setup",
+          "Anti-exploit config & startup script checklist"
+        ],
+        description: "Complete Paper/Purpur/Spigot configuration, essential plugins, permissions, and lag tuning."
+      },
+      {
+        id: "dev-custom-website",
+        name: "Custom Website",
+        category: "Development",
+        price: 10,
+        from: true,
+        turnaround: "3-5 days",
+        deliverables: [
+          "Responsive HTML/Tailwind/JS or React codebase",
+          "Interactive 3D / motion elements & SEO meta tags",
+          "Clean source ready for Vercel, Netlify, or Pages"
+        ],
+        description: "Responsive web builds with custom branding, clean layouts, and fast page loads."
+      },
+      {
+        id: "dev-custom-portfolio",
+        name: "Custom Portfolio",
+        category: "Development",
+        price: 8,
+        from: true,
+        turnaround: "2-4 days",
+        deliverables: [
+          "Project gallery cards + interactive detail previews",
+          "Direct Discord & social CTA integration",
+          "Fast-loading static bundle with clean typography"
+        ],
+        description: "Focused showcase sites built to highlight your commissions, builds, and code."
+      },
+      {
+        id: "dev-custom-app",
+        name: "Custom App",
+        category: "Development",
+        price: 12,
+        from: true,
+        turnaround: "3-5 days",
+        deliverables: [
+          "Interactive web tool, calculator, or control dashboard",
+          "Clean modular architecture & local/API state",
+          "Documentation for easy self-hosting or deployment"
+        ],
+        description: "Custom web applications, dashboards, and utilities engineered with solid logic."
+      },
+      {
+        id: "discord-custom-bot",
+        name: "Custom Discord Bot",
+        category: "Discord",
+        price: 7,
+        from: true,
+        turnaround: "2-4 days",
+        deliverables: [
+          "Slash commands, buttons, modals & ticket panels",
+          "Moderation, leveling, or external API webhooks",
+          "Full Python / Node.js source + hosting guide"
+        ],
+        description: "Tailor-made bots with slash commands, ticketing workflows, moderation, and custom APIs."
+      },
+      {
+        id: "discord-server-setup",
+        name: "Discord Server Setup",
+        category: "Discord",
+        price: 5,
+        from: true,
+        turnaround: "24h",
+        deliverables: [
+          "Structured channels, categories & permission matrix",
+          "Verification gate, auto-roles & ticket bot integration",
+          "Clean embed templates for rules & announcements"
+        ],
+        description: "Channel and role architecture, permissions, security rules, and verification gates."
+      },
+      {
+        id: "pc-tweaks-optimization",
+        name: "PC Tweaks and Optimization",
+        category: "PC & Graphics",
+        price: 5,
+        from: true,
+        turnaround: "24h",
+        deliverables: [
+          "Windows debloating & background service cleanup",
+          "GPU driver profile & input latency tuning",
+          "Before/after frame-time & temperature check"
+        ],
+        description: "System latency reduction, Windows cleanup, driver tuning, and FPS stability optimization."
+      },
+      {
+        id: "pc-custom-video-graphics",
+        name: "Custom Video Graphics",
+        category: "PC & Graphics",
+        price: 2,
+        from: true,
+        turnaround: "24h",
+        deliverables: [
+          "High-contrast YouTube thumbnail or stream overlay",
+          "Layered source export (PNG / PSD) at 1080p-4K",
+          "Color-matched typography & 3D render accents"
+        ],
+        description: "YouTube thumbnails, stream overlays, banners, and video graphics packages."
+      }
+    ];
+
+    const BUNDLES_DATA = [
+      {
+        id: "bundle-server",
+        title: "Community Server Starter",
+        subtitle: "Minecraft server core, Discord layout, and custom bot together.",
+        serviceIds: ["mc-server-setup", "discord-server-setup", "discord-custom-bot"]
+      },
+      {
+        id: "bundle-creator",
+        title: "Creator Launch Kit",
+        subtitle: "Matching custom skin, 1.8+ PvP texture pack, and thumbnails.",
+        serviceIds: ["mc-skin", "mc-texture-pack", "pc-custom-video-graphics"]
+      },
+      {
+        id: "bundle-brand",
+        title: "Studio Web & Bot Suite",
+        subtitle: "Website, personal portfolio, and automated Discord ticket intake.",
+        serviceIds: ["dev-custom-website", "dev-custom-portfolio", "discord-custom-bot"]
+      }
+    ];
+
+    const PORTFOLIO_DATA = [
+      {
+        id: "showcase-1",
+        title: "Astral 16x PvP Texture Pack",
+        category: "Minecraft",
+        tag: "Texture Pack",
+        serviceId: "mc-texture-pack",
+        imageSrc: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=900&auto=format&fit=crop",
+        description: "Short swords, clean diamond armor, dark GUI, and low-fire overlay for competitive PvP.",
+        specs: ["16x16 pixel swords & tools", "Transparent dark inventory GUI", "1.8.9 - 1.21 compatibility"]
+      },
+      {
+        id: "showcase-2",
+        title: "Vanguard Community Discord Bot",
+        category: "Discord",
+        tag: "Discord Bot",
+        serviceId: "discord-custom-bot",
+        imageSrc: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=900&auto=format&fit=crop",
+        description: "Automated ticket routing, member leveling, reaction verification, and anti-raid filtering.",
+        specs: ["Interactive button ticket transcripts", "SQLite level & XP leaderboard", "Docker-ready deployment"]
+      },
+      {
+        id: "showcase-3",
+        title: "Hyperion Esports Team Hub",
+        category: "Development",
+        tag: "Custom Website",
+        serviceId: "dev-custom-website",
+        imageSrc: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=900&auto=format&fit=crop",
+        description: "Dark web portal featuring tournament brackets, roster profiles, and sponsor showcases.",
+        specs: ["Responsive Tailwind architecture", "Interactive roster & match schedule", "Sub-second initial load"]
+      },
+      {
+        id: "showcase-4",
+        title: "Creator Stream & Thumbnail Pack",
+        category: "Media & PC",
+        tag: "Video Graphics",
+        serviceId: "pc-custom-video-graphics",
+        imageSrc: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=900&auto=format&fit=crop",
+        description: "Stream starting screens, webcam frames, alert banners, and 4K YouTube thumbnails.",
+        specs: ["16:9 OBS overlay pack", "Layered 4K thumbnail templates", "Consistent brand typography"]
+      },
+      {
+        id: "showcase-5",
+        title: "Aetherion SMP Server Core",
+        category: "Minecraft",
+        tag: "Server Setup",
+        serviceId: "mc-server-setup",
+        imageSrc: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&auto=format&fit=crop",
+        description: "Purpur 1.21 survival core with balanced economy, LuckPerms ranks, and chunk pre-gen tuning.",
+        specs: ["20.0 TPS under 60 concurrent players", "5-tier LuckPerms permission matrix", "Hardened anti-crash flags"]
+      },
+      {
+        id: "showcase-6",
+        title: "Apex Latency & FPS Tune",
+        category: "Media & PC",
+        tag: "PC Optimization",
+        serviceId: "pc-tweaks-optimization",
+        imageSrc: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=900&auto=format&fit=crop",
+        description: "Windows debloat, power plan calibration, and NVIDIA profile tuning for low input delay.",
+        specs: ["Reduced DPC interrupt latency", "Clean startup & telemetry strip", "Verified 1% low FPS gains"]
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q: "Why are most prices listed with \"from\"?",
+        a: "Standard commissions start at the displayed rate. Larger scopes such as animated packs, multi-page web apps, or bots with external databases are quoted clearly inside your Discord ticket before work begins."
+      },
+      {
+        q: "How do payments work?",
+        a: "Payment options including PayPal, Crypto, and digital gift cards are verified securely inside your private Discord ticket once scope and quote are confirmed."
+      },
+      {
+        q: "What is the typical turnaround time?",
+        a: "Minecraft skins, server setups, graphics, and PC tweaks typically finish in 24 to 48 hours. Custom Discord bots and web apps usually take 2 to 5 business days."
+      },
+      {
+        q: "Do I receive source code and editable files?",
+        a: "Yes. Every web build, Discord bot, texture pack, and graphics deliverable includes clean source files or packaged zips with clear setup instructions."
+      },
+      {
+        q: "Which Minecraft versions are supported?",
+        a: "Skins work across Java and Bedrock (64x64 format). Texture packs and servers support 1.8.9 legacy PvP builds through current 1.21+ Paper and Purpur releases."
+      },
+      {
+        q: "How many revisions are included?",
+        a: "Each commission includes progress previews during work plus up to 2 revision rounds to refine colors, layout, or tuning."
+      },
+      {
+        q: "What is your refund policy?",
+        a: "Orders cancelled before work begins receive a 100% refund. Cancellations made mid-project receive a partial refund for uncompleted work, while approved final digital deliveries are non-refundable unless defective. See the full Refund Policy section below."
+      }
+    ];
+
+    let activeFilter = "all";
+    let activeShowcaseFilter = "all";
+    let searchQuery = "";
+    let sortMode = "featured";
+    const selectedServiceIds = new Set();
+    let isDrawerOpen = false;
+    let priorityQueueRequested = false;
+    let projectNotes = "";
+    let toastTimeout = null;
+    let skin3DController = null;
+
+    const CATEGORY_MAP = {
+      "all": "all",
+      "Minecraft": "Minecraft",
+      "Discord": "Discord",
+      "Dev": "Development",
+      "PC & Graphics": "Media & PC"
+    };
+
+    const servicesGridEl = document.getElementById("services-grid");
+    const bundlesGridEl = document.getElementById("bundles-grid");
+    const portfolioGridEl = document.getElementById("portfolio-grid");
+    const faqAccordionEl = document.getElementById("faq-accordion");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const showcaseFilterBtns = document.querySelectorAll(".showcase-filter-btn");
+    const searchInputEl = document.getElementById("service-search");
+    const sortSelectEl = document.getElementById("service-sort");
+
+    const estimatorPanelEl = document.getElementById("estimator-panel");
+    const estimatorDrawerEl = document.getElementById("estimator-drawer");
+    const estimatorToggleBtn = document.getElementById("estimator-toggle-drawer");
+    const drawerChevronEl = document.getElementById("drawer-chevron");
+    const estimatorCountBadge = document.getElementById("estimator-count-badge");
+    const estimatorTotalDisplay = document.getElementById("estimator-total-display");
+    const estimatorItemsList = document.getElementById("estimator-items-list");
+    const estimatorClearBtn = document.getElementById("estimator-clear-btn");
+    const estimatorCopyBtn = document.getElementById("estimator-copy-btn");
+    const copyBtnText = document.getElementById("copy-btn-text");
+    const estimatorPriorityCheck = document.getElementById("estimator-priority-check");
+    const estimatorNotesInput = document.getElementById("estimator-notes-input");
+
+    const detailModalEl = document.getElementById("detail-modal");
+    const detailModalMediaEl = document.getElementById("detail-modal-media");
+    const detailModalImgEl = document.getElementById("detail-modal-img");
+    const detailModalBadgeEl = document.getElementById("detail-modal-badge");
+    const detailModalTitleEl = document.getElementById("detail-modal-title");
+    const detailModalDescEl = document.getElementById("detail-modal-desc");
+    const detailModalListEl = document.getElementById("detail-modal-list");
+    const detailModalMetaEl = document.getElementById("detail-modal-meta");
+    const detailModalActionBtn = document.getElementById("detail-modal-action");
+    const detailModalCloseBtn = document.getElementById("detail-modal-close");
+
+    const toastEl = document.getElementById("toast-message");
+    const toastTextEl = document.getElementById("toast-text");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    const menuIconOpen = document.getElementById("menu-icon-open");
+    const menuIconClose = document.getElementById("menu-icon-close");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentYearEl = document.getElementById("current-year");
+      if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
+
+      document.querySelectorAll(".discord-btn-link").forEach(btn => {
+        btn.href = DISCORD_INVITE_URL;
+      });
+
+      renderServicesGrid();
+      renderBundlesGrid();
+      renderPortfolioShowcase();
+      renderFaqAccordion();
+      setupEventListeners();
+      updateEstimator();
+
+      initHero3D();
+      skin3DController = initSkinViewer3D();
+    });
+
+    function renderServicesGrid() {
+      const targetCategory = CATEGORY_MAP[activeFilter] || "all";
+      const query = searchQuery.trim().toLowerCase();
+
+      let filtered = SERVICES_DATA.filter(s => {
+        const catOk = targetCategory === "all" || s.category === targetCategory;
+        const searchOk = !query ||
+          s.name.toLowerCase().includes(query) ||
+          s.description.toLowerCase().includes(query) ||
+          s.category.toLowerCase().includes(query);
+        return catOk && searchOk;
+      });
+
+      if (sortMode === "price-asc") {
+        filtered = [...filtered].sort((a, b) => a.price - b.price);
+      } else if (sortMode === "price-desc") {
+        filtered = [...filtered].sort((a, b) => b.price - a.price);
+      }
+
+      if (filtered.length === 0) {
+        servicesGridEl.innerHTML = `
+          <div class="col-span-full py-12 px-6 text-center border-r border-b border-white/[0.08]">
+            <p class="text-zinc-300 font-medium text-sm">No matching services found</p>
+            <button type="button" onclick="resetServiceFilters()"
+              class="mt-3 px-3.5 py-1.5 rounded-md bg-zinc-900 border border-white/15 text-xs text-zinc-200 hover:bg-zinc-800">
+              Reset filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const rowsHtml = filtered.map(service => {
+        const isSelected = selectedServiceIds.has(service.id);
+        const priceLabel = service.from ? `from €${service.price}` : `€${service.price}`;
+
+        return `
+          <div class="p-6 sm:p-7 border-r border-b border-white/[0.08] flex flex-col justify-between transition-colors ${isSelected ? "bg-white/[0.04]" : "hover:bg-white/[0.02]"}">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-medium text-base text-white">${service.name}</h3>
+                <span class="font-mono text-sm font-medium text-white tabular-nums shrink-0">${priceLabel}</span>
+              </div>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">${service.description}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
+                <span>${service.category}</span>
+                <span>·</span>
+                <button type="button" data-inspect-service="${service.id}"
+                  class="inspect-service-btn text-zinc-400 hover:text-white underline underline-offset-4">
+                  Scope
+                </button>
+              </div>
+
+              <button type="button" data-service-id="${service.id}"
+                class="service-toggle-btn btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${isSelected
+                  ? "bg-white text-zinc-950 hover:bg-zinc-200"
+                  : "bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/[0.12]"
+                }">
+                ${isSelected ? `<i class="ph ph-check text-xs"></i><span>Added</span>` : `<i class="ph ph-plus text-xs"></i><span>Add</span>`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const rem = filtered.length % 2;
+      const fillCellHtml = rem !== 0 ? `
+        <div class="p-6 sm:p-7 border-r border-b border-white/[0.08] flex flex-col justify-between bg-studio-surface/30">
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="font-medium text-base text-white">Custom Scope / Multi-Project</h3>
+              <span class="font-mono text-xs text-zinc-400">Quoted in Discord</span>
+            </div>
+            <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+              Full Minecraft networks, custom Blockbench models, or specialized integrations quoted directly in #tickets.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-end">
+            <a href="${DISCORD_INVITE_URL}" target="_blank" rel="noopener noreferrer"
+              class="discord-btn-link inline-flex items-center gap-1.5 text-xs font-medium text-white hover:underline underline-offset-4">
+              <span>Discuss custom scope</span>
+              <i class="ph ph-arrow-up-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+      ` : "";
+
+      servicesGridEl.innerHTML = rowsHtml + fillCellHtml;
+
+      document.querySelectorAll(".service-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleService(btn.getAttribute("data-service-id")));
+      });
+      document.querySelectorAll(".inspect-service-btn").forEach(btn => {
+        btn.addEventListener("click", () => openServiceModal(btn.getAttribute("data-inspect-service")));
+      });
+    }
+
+    function renderBundlesGrid() {
+      bundlesGridEl.innerHTML = BUNDLES_DATA.map(bundle => {
+        const items = SERVICES_DATA.filter(s => bundle.serviceIds.includes(s.id));
+        const total = items.reduce((sum, item) => sum + item.price, 0);
+        const allSelected = bundle.serviceIds.every(id => selectedServiceIds.has(id));
+
+        return `
+          <div class="p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-medium text-base text-white">${bundle.title}</h3>
+                <span class="font-mono text-sm font-medium text-white tabular-nums shrink-0">from €${total}</span>
+              </div>
+              <p class="mt-2 text-xs text-zinc-400 leading-relaxed">${bundle.subtitle}</p>
+
+              <ul class="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-zinc-300">
+                ${items.map(i => `
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="truncate">${i.name}</span>
+                    <span class="font-mono text-zinc-500 tabular-nums shrink-0">${i.from ? `€${i.price}+` : `€${i.price}`}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
+
+            <button type="button" data-bundle-id="${bundle.id}"
+              class="bundle-toggle-btn btn-press mt-6 w-full py-2 px-3 rounded-lg text-xs font-medium transition-colors ${allSelected
+                ? "bg-white text-zinc-950"
+                : "bg-studio-bg hover:bg-zinc-800 text-zinc-200 border border-white/[0.12]"
+              }">
+              ${allSelected ? "Bundle Active in Estimate" : "Add 3-Item Bundle"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".bundle-toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleBundle(btn.getAttribute("data-bundle-id")));
+      });
+    }
+
+    function renderPortfolioShowcase() {
+      const items = activeShowcaseFilter === "all"
+        ? PORTFOLIO_DATA
+        : PORTFOLIO_DATA.filter(p => p.category === activeShowcaseFilter);
+
+      portfolioGridEl.innerHTML = items.map(item => `
+        <article class="group flex flex-col">
+          <div class="w-full h-48 rounded-lg bg-studio-surface border border-white/[0.08] overflow-hidden">
+            <img src="${item.imageSrc}" alt="${item.title}"
+              onerror="this.onerror=null;this.src=makeFallbackCardArt('${item.title.replace(/'/g, "")}','${item.tag.replace(/'/g, "")}')"
+              class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500">
+          </div>
+
+          <div class="mt-4 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 mb-1.5">
+                <span>${item.tag}</span>
+                <span>${item.category}</span>
+              </div>
+              <h3 class="font-medium text-base text-white">${item.title}</h3>
+              <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">${item.description}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs">
+              <button type="button" data-showcase-inspect="${item.id}"
+                class="showcase-inspect-btn text-zinc-300 hover:text-white underline underline-offset-4">
+                Specs
+              </button>
+              <button type="button" data-order-similar="${item.serviceId}"
+                class="order-similar-btn font-mono text-zinc-400 hover:text-white">
+                + Add similar
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".showcase-inspect-btn").forEach(btn => {
+        btn.addEventListener("click", () => openShowcaseModal(btn.getAttribute("data-showcase-inspect")));
+      });
+      document.querySelectorAll(".order-similar-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sId = btn.getAttribute("data-order-similar");
+          if (!selectedServiceIds.has(sId)) {
+            selectedServiceIds.add(sId);
+            renderServicesGrid();
+            renderBundlesGrid();
+            updateEstimator();
+            showToast("Added matching service to estimate");
+          } else {
+            showToast("Service already in estimate");
+          }
+        });
+      });
+    }
+
+    function renderFaqAccordion() {
+      faqAccordionEl.innerHTML = FAQ_DATA.map((item, idx) => `
+        <div>
+          <button type="button" aria-expanded="${idx === 0 ? "true" : "false"}"
+            class="faq-trigger w-full py-5 text-left flex items-center justify-between gap-4 group">
+            <span class="font-medium text-sm sm:text-base text-zinc-100 group-hover:text-white">${item.q}</span>
+            <i class="ph ph-caret-down text-zinc-500 text-base shrink-0 transition-transform duration-200 ${idx === 0 ? "rotate-180" : ""}"></i>
+          </button>
+          <div class="faq-body ${idx === 0 ? "pb-5 block" : "hidden"}">
+            <p class="text-sm text-zinc-400 leading-relaxed">${item.a}</p>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".faq-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector("i");
+          btn.setAttribute("aria-expanded", String(!isOpen));
+          body.classList.toggle("hidden", isOpen);
+          body.classList.toggle("pb-5", !isOpen);
+          icon.classList.toggle("rotate-180", !isOpen);
+        });
+      });
+    }
+
+    function toggleService(serviceId) {
+      if (selectedServiceIds.has(serviceId)) selectedServiceIds.delete(serviceId);
+      else selectedServiceIds.add(serviceId);
+      if (selectedServiceIds.size === 0) closeDrawer();
+      renderServicesGrid();
+      renderBundlesGrid();
+      updateEstimator();
+    }
+
+    function toggleBundle(bundleId) {
+      const bundle = BUNDLES_DATA.find(b => b.id === bundleId);
+      if (!bundle) return;
+      const allPresent = bundle.serviceIds.every(id => selectedServiceIds.has(id));
+      if (allPresent) {
+        bundle.serviceIds.forEach(id => selectedServiceIds.delete(id));
+        showToast(`Removed ${bundle.title}`);
+      } else {
+        bundle.serviceIds.forEach(id => selectedServiceIds.add(id));
+        showToast(`Added ${bundle.title}`);
+      }
+      if (selectedServiceIds.size === 0) closeDrawer();
+      renderServicesGrid();
+      renderBundlesGrid();
+      updateEstimator();
+    }
+
+    function removeService(serviceId) {
+      if (selectedServiceIds.delete(serviceId)) {
+        if (selectedServiceIds.size === 0) closeDrawer();
+        renderServicesGrid();
+        renderBundlesGrid();
+        updateEstimator();
+      }
+    }
+
+    function clearAllServices() {
+      selectedServiceIds.clear();
+      closeDrawer();
+      renderServicesGrid();
+      renderBundlesGrid();
+      updateEstimator();
+      showToast("Estimate cleared");
+    }
+
+    function updateEstimator() {
+      const selected = SERVICES_DATA.filter(s => selectedServiceIds.has(s.id));
+      const count = selected.length;
+      const total = selected.reduce((sum, s) => sum + s.price, 0);
+      const hasFrom = selected.some(s => s.from);
+
+      estimatorCountBadge.textContent = `${count} ${count === 1 ? "item" : "items"}`;
+      estimatorTotalDisplay.textContent = hasFrom ? `~€${total}` : `€${total}`;
+
+      const headerEstBtn = document.getElementById("header-estimate-btn");
+      const headerEstLbl = document.getElementById("header-estimate-label");
+      if (headerEstBtn && headerEstLbl) {
+        headerEstLbl.textContent = `${count} ${count === 1 ? "item" : "items"} · ${hasFrom ? "~" : ""}€${total}`;
+        headerEstBtn.classList.toggle("hidden", count === 0);
+        headerEstBtn.classList.toggle("inline-flex", count > 0);
+      }
+
+      if (count > 0) {
+        estimatorPanelEl.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
+        estimatorPanelEl.classList.add("translate-y-0", "opacity-100");
+      } else {
+        estimatorPanelEl.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
+        estimatorPanelEl.classList.remove("translate-y-0", "opacity-100");
+      }
+
+      if (count === 0) {
+        estimatorItemsList.innerHTML = `<li class="text-xs text-zinc-500 py-2 text-center">No services selected</li>`;
+      } else {
+        estimatorItemsList.innerHTML = selected.map(s => `
+          <li class="flex items-center justify-between gap-3 p-2 rounded-lg bg-studio-surface border border-white/[0.08]">
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-white truncate">${s.name}</div>
+              <div class="text-[11px] font-mono text-zinc-400">${s.category} - ${s.from ? `from €${s.price}` : `€${s.price}`}</div>
+            </div>
+            <button type="button" onclick="removeService('${s.id}')" aria-label="Remove ${s.name}"
+              class="p-1 rounded text-zinc-500 hover:text-rose-400 transition-colors">
+              <i class="ph ph-x text-xs"></i>
+            </button>
+          </li>
+        `).join("");
+      }
+    }
+
+    function toggleDrawer() {
+      isDrawerOpen ? closeDrawer() : openDrawer();
+    }
+
+    function openDrawer() {
+      isDrawerOpen = true;
+      estimatorDrawerEl.style.maxHeight = "380px";
+      estimatorToggleBtn.setAttribute("aria-expanded", "true");
+      drawerChevronEl.classList.add("rotate-180");
+    }
+
+    function closeDrawer() {
+      isDrawerOpen = false;
+      estimatorDrawerEl.style.maxHeight = "0px";
+      estimatorToggleBtn.setAttribute("aria-expanded", "false");
+      drawerChevronEl.classList.remove("rotate-180");
+    }
+
+    function openServiceModal(serviceId) {
+      const service = SERVICES_DATA.find(s => s.id === serviceId);
+      if (!service) return;
+
+      detailModalMediaEl.classList.add("hidden");
+      detailModalBadgeEl.textContent = `${service.category} · ETA ${service.turnaround}`;
+      detailModalTitleEl.textContent = service.name;
+      detailModalDescEl.textContent = service.description;
+      detailModalListEl.innerHTML = service.deliverables.map(d => `
+        <li class="flex items-start gap-2">
+          <i class="ph ph-check text-studio-ice text-sm shrink-0 mt-0.5"></i>
+          <span>${d}</span>
+        </li>
+      `).join("");
+
+      const priceLabel = service.from ? `from €${service.price}` : `€${service.price}`;
+      detailModalMetaEl.textContent = `Starting rate: ${priceLabel}`;
+
+      const isSelected = selectedServiceIds.has(service.id);
+      detailModalActionBtn.textContent = isSelected ? "Remove from Estimate" : `Add to Estimate (${priceLabel})`;
+      detailModalActionBtn.onclick = () => {
+        toggleService(service.id);
+        closeDetailModal();
+      };
+
+      detailModalEl.classList.remove("hidden");
+      detailModalEl.classList.add("flex");
+    }
+
+    function openShowcaseModal(showcaseId) {
+      const item = PORTFOLIO_DATA.find(p => p.id === showcaseId);
+      if (!item) return;
+
+      detailModalImgEl.src = item.imageSrc;
+      detailModalImgEl.alt = item.title;
+      detailModalMediaEl.classList.remove("hidden");
+      detailModalBadgeEl.textContent = `${item.tag} · ${item.category}`;
+      detailModalTitleEl.textContent = item.title;
+      detailModalDescEl.textContent = item.description;
+      detailModalListEl.innerHTML = item.specs.map(spec => `
+        <li class="flex items-start gap-2">
+          <i class="ph ph-check text-studio-ice text-sm shrink-0 mt-0.5"></i>
+          <span>${spec}</span>
+        </li>
+      `).join("");
+
+      const linkedService = SERVICES_DATA.find(s => s.id === item.serviceId);
+      detailModalMetaEl.textContent = linkedService
+        ? `${linkedService.name} (${linkedService.from ? `from €${linkedService.price}` : `€${linkedService.price}`})`
+        : item.category;
+
+      detailModalActionBtn.textContent = "Add Similar Service";
+      detailModalActionBtn.onclick = () => {
+        if (linkedService && !selectedServiceIds.has(linkedService.id)) {
+          selectedServiceIds.add(linkedService.id);
+          renderServicesGrid();
+          renderBundlesGrid();
+          updateEstimator();
+        }
+        closeDetailModal();
+        showToast("Added matching service to estimate");
+      };
+
+      detailModalEl.classList.remove("hidden");
+      detailModalEl.classList.add("flex");
+    }
+
+    function closeDetailModal() {
+      detailModalEl.classList.add("hidden");
+      detailModalEl.classList.remove("flex");
+    }
+
+    function generateOrderSummaryText() {
+      const selected = SERVICES_DATA.filter(s => selectedServiceIds.has(s.id));
+      const total = selected.reduce((sum, s) => sum + s.price, 0);
+      const hasFrom = selected.some(s => s.from);
+
+      let text = "======================================\n";
+      text += "CRYSTALSTUDIOS COMMISSION BRIEF\n";
+      text += "======================================\n";
+      selected.forEach(s => {
+        const pLabel = s.from ? `from €${s.price}` : `€${s.price}`;
+        text += `- **${s.name}** (${s.category}) - ${pLabel}\n`;
+      });
+      text += "--------------------------------------\n";
+      text += `Estimated Total: ${hasFrom ? "~" : ""}€${total}\n`;
+      text += `Services Count: ${selected.length}\n`;
+      if (priorityQueueRequested) text += "Priority Turnaround: Requested 24h Priority Queue\n";
+      if (projectNotes.trim()) text += `Project Notes: ${projectNotes.trim()}\n`;
+      text += "\nFinal quote will be confirmed inside your Discord ticket.";
+      return text;
+    }
+
+    function copyOrderSummary() {
+      if (selectedServiceIds.size === 0) {
+        showToast("Add at least one service first");
+        return;
+      }
+      const summaryText = generateOrderSummaryText();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(summaryText)
+          .then(() => handleCopySuccess())
+          .catch(() => fallbackCopy(summaryText));
+      } else {
+        fallbackCopy(summaryText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      let ok = false;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.setAttribute("readonly", "");
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (err) {
+        ok = false;
+      }
+      if (ok) handleCopySuccess();
+      else {
+        const modal = document.getElementById("copy-fallback-modal");
+        const ta = document.getElementById("copy-fallback-textarea");
+        ta.value = text;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        ta.focus();
+        ta.select();
+        handleCopySuccess();
+      }
+    }
+
+    function closeCopyFallbackModal() {
+      const modal = document.getElementById("copy-fallback-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleCopySuccess() {
+      copyBtnText.textContent = "Copied";
+      showToast("Brief copied. Paste inside #tickets on Discord.");
+      setTimeout(() => { copyBtnText.textContent = "Copy Brief"; }, 2400);
+    }
+
+    function showToast(message) {
+      toastTextEl.textContent = message;
+      toastEl.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+      }, 3000);
+    }
+
+    function resetServiceFilters() {
+      activeFilter = "all";
+      searchQuery = "";
+      sortMode = "featured";
+      searchInputEl.value = "";
+      sortSelectEl.value = "featured";
+      filterTabs.forEach(t => {
+        const isAll = t.getAttribute("data-filter") === "all";
+        t.setAttribute("aria-selected", String(isAll));
+        t.className = isAll
+          ? "filter-tab px-3 py-1.5 rounded-md text-xs font-medium bg-white text-zinc-950 transition-colors"
+          : "filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors";
+      });
+      renderServicesGrid();
+    }
+
+    window.removeService = removeService;
+    window.closeCopyFallbackModal = closeCopyFallbackModal;
+    window.resetServiceFilters = resetServiceFilters;
+
+    function makeFallbackCardArt(title, tag) {
+      const c = document.createElement("canvas");
+      c.width = 640;
+      c.height = 360;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#111113";
+      ctx.fillRect(0, 0, 640, 360);
+      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeRect(20, 20, 600, 320);
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "14px monospace";
+      ctx.fillText(tag, 40, 160);
+      ctx.fillStyle = "#fafafa";
+      ctx.font = "600 24px sans-serif";
+      ctx.fillText(title, 40, 200);
+      return c.toDataURL("image/png");
+    }
+    window.makeFallbackCardArt = makeFallbackCardArt;
+
+    function setupEventListeners() {
+      filterTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          filterTabs.forEach(t => {
+            t.setAttribute("aria-selected", "false");
+            t.className = "filter-tab px-3 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors";
+          });
+          tab.setAttribute("aria-selected", "true");
+          tab.className = "filter-tab px-3 py-1.5 rounded-md text-xs font-medium bg-white text-zinc-950 transition-colors";
+          activeFilter = tab.getAttribute("data-filter");
+          renderServicesGrid();
+        });
+      });
+
+      searchInputEl.addEventListener("input", e => {
+        searchQuery = e.target.value;
+        renderServicesGrid();
+      });
+      sortSelectEl.addEventListener("change", e => {
+        sortMode = e.target.value;
+        renderServicesGrid();
+      });
+
+      showcaseFilterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          showcaseFilterBtns.forEach(b => {
+            b.setAttribute("aria-selected", "false");
+            b.className = "showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors";
+          });
+          btn.setAttribute("aria-selected", "true");
+          btn.className = "showcase-filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white/10 text-white transition-colors";
+          activeShowcaseFilter = btn.getAttribute("data-showcase-filter");
+          renderPortfolioShowcase();
+        });
+      });
+
+      estimatorToggleBtn.addEventListener("click", toggleDrawer);
+      const headerEstBtn = document.getElementById("header-estimate-btn");
+      if (headerEstBtn) {
+        headerEstBtn.addEventListener("click", () => toggleDrawer());
+      }
+      estimatorClearBtn.addEventListener("click", clearAllServices);
+      estimatorCopyBtn.addEventListener("click", copyOrderSummary);
+      estimatorPriorityCheck.addEventListener("change", e => { priorityQueueRequested = e.target.checked; });
+      estimatorNotesInput.addEventListener("input", e => { projectNotes = e.target.value; });
+
+      detailModalCloseBtn.addEventListener("click", closeDetailModal);
+      detailModalEl.addEventListener("click", e => { if (e.target === detailModalEl) closeDetailModal(); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeCopyFallbackModal();
+        }
+      });
+
+      document.getElementById("skin-order-cta").addEventListener("click", () => {
+        const targetId = (skin3DController && skin3DController.getMode && skin3DController.getMode() === "sword")
+          ? "mc-texture-pack"
+          : "mc-skin";
+        const label = targetId === "mc-texture-pack" ? "Minecraft 1.8+ Texture Pack" : "Custom Minecraft Skin";
+        if (!selectedServiceIds.has(targetId)) {
+          selectedServiceIds.add(targetId);
+          renderServicesGrid();
+          renderBundlesGrid();
+          updateEstimator();
+          showToast(`Added ${label}`);
+        } else {
+          showToast(`${label} is already selected`);
+        }
+        document.getElementById("services").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isExpanded));
+        mobileNav.classList.toggle("hidden");
+        menuIconOpen.classList.toggle("hidden");
+        menuIconClose.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          menuIconOpen.classList.remove("hidden");
+          menuIconClose.classList.add("hidden");
+        });
+      });
+    }
+
+    // =========================================================================
+    // HERO 3D CRYSTAL ARTIFACT (Frameless Dark Studio Sculpture)
+    // =========================================================================
+    function initHero3D() {
+      const canvas = document.getElementById("hero-3d-canvas");
+      const modelBtns = document.querySelectorAll(".hero-model-btn");
+      if (!canvas || typeof THREE === "undefined") return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      } catch (err) {
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+      camera.position.set(0, 0.4, 6.6);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      scene.add(new THREE.HemisphereLight(0xe4e4e7, 0x18181b, 0.5));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      keyLight.position.set(4, 5, 5);
+      scene.add(keyLight);
+      const iceLight = new THREE.PointLight(0x7dd3fc, 1.4, 18);
+      iceLight.position.set(-3, 2, 3);
+      scene.add(iceLight);
+
+      const wireMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.28 });
+      const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.85, roughness: 0.18 });
+      const glassMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        metalness: 0.25,
+        roughness: 0.1,
+        transparent: true,
+        opacity: 0.42
+      });
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.35 });
+
+      const stageGroup = new THREE.Group();
+      scene.add(stageGroup);
+
+      // Model 1: Sculpted Crystal Cluster
+      const coreGroup = new THREE.Group();
+      const crystalMain = new THREE.Mesh(new THREE.OctahedronGeometry(1.18, 0), obsidianMat);
+      crystalMain.scale.set(0.88, 1.35, 0.88);
+      const crystalShell = new THREE.Mesh(new THREE.OctahedronGeometry(1.26, 0), glassMat);
+      crystalShell.scale.set(0.92, 1.4, 0.92);
+      const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.65, 1), wireMat);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.012, 12, 80), ringMat);
+      ring.rotation.x = Math.PI / 2.3;
+      coreGroup.add(crystalMain, crystalShell, cage, ring);
+      stageGroup.add(coreGroup);
+
+      // Model 2: Voxel Cube Stack
+      const voxelGroup = new THREE.Group();
+      voxelGroup.visible = false;
+      const cubeCenter = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), obsidianMat);
+      const cubeWire = new THREE.Mesh(new THREE.BoxGeometry(1.85, 1.85, 1.85), wireMat);
+      const cubeCore = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), glassMat);
+      voxelGroup.add(cubeCenter, cubeWire, cubeCore);
+      const miniCubes = [];
+      for (let i = 0; i < 6; i++) {
+        const mc = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), obsidianMat);
+        miniCubes.push({ mesh: mc, angle: (i / 6) * Math.PI * 2, radius: 1.75 });
+        voxelGroup.add(mc);
+      }
+      stageGroup.add(voxelGroup);
+
+      // Model 3: Mesh Wave
+      const terrainGroup = new THREE.Group();
+      terrainGroup.visible = false;
+      const planeGeo = new THREE.PlaneGeometry(4.4, 4.4, 24, 24);
+      const terrainWire = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({ color: 0xa1a1aa, wireframe: true, transparent: true, opacity: 0.45 }));
+      terrainWire.rotation.x = -Math.PI / 2.6;
+      terrainWire.position.y = -0.2;
+      terrainGroup.add(terrainWire);
+      stageGroup.add(terrainGroup);
+
+      let activeModel = "core";
+      let rotX = 0.18;
+      let rotY = 0.5;
+      let targetRotX = 0.18;
+      let targetRotY = 0.5;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      modelBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeModel = btn.getAttribute("data-hero-model");
+          coreGroup.visible = activeModel === "core";
+          voxelGroup.visible = activeModel === "voxel";
+          terrainGroup.visible = activeModel === "terrain";
+          modelBtns.forEach(b => {
+            const on = b === btn;
+            b.setAttribute("aria-selected", String(on));
+            b.className = on
+              ? "hero-model-btn px-2.5 py-1 rounded-md text-xs font-mono bg-white/10 text-white transition-colors"
+              : "hero-model-btn px-2.5 py-1 rounded-md text-xs font-mono text-zinc-400 hover:text-white transition-colors";
+          });
+        });
+      });
+
+      canvas.addEventListener("pointerdown", e => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", e => {
+        if (!isDragging) return;
+        targetRotY += (e.clientX - lastX) * 0.01;
+        targetRotX = Math.max(-1.0, Math.min(1.0, targetRotX + (e.clientY - lastY) * 0.01));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      canvas.addEventListener("pointerup", () => { isDragging = false; });
+      canvas.addEventListener("pointercancel", () => { isDragging = false; });
+
+      function resize() {
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const w = parent.clientWidth || 400;
+        const h = parent.clientHeight || 360;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas.parentElement);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        if (!isDragging && !prefersReducedMotion) targetRotY += 0.0032;
+
+        rotX += (targetRotX - rotX) * 0.1;
+        rotY += (targetRotY - rotY) * 0.1;
+        stageGroup.rotation.set(rotX, rotY, 0);
+
+        if (activeModel === "core") {
+          crystalMain.rotation.y = t * 0.25;
+          crystalShell.rotation.y = t * 0.25;
+          cage.rotation.y = -t * 0.15;
+          ring.rotation.z = t * 0.2;
+        } else if (activeModel === "voxel") {
+          miniCubes.forEach((s, idx) => {
+            const a = s.angle + t * 0.6;
+            s.mesh.position.set(Math.cos(a) * s.radius, Math.sin(t * 1.3 + idx) * 0.4, Math.sin(a) * s.radius);
+            s.mesh.rotation.set(t * 0.5, t * 0.7, 0);
+          });
+        } else if (activeModel === "terrain") {
+          const pos = planeGeo.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const px = pos.getX(i);
+            const py = pos.getY(i);
+            pos.setZ(i, Math.sin(px * 1.1 + t * 1.5) * 0.22 + Math.cos(py * 1.1 + t * 1.2) * 0.18);
+          }
+          pos.needsUpdate = true;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // =========================================================================
+    // INTERACTIVE 3D MINECRAFT SKIN RIG + 3D PVP SWORD WORKBENCH
+    // =========================================================================
+    function initSkinViewer3D() {
+      const canvas = document.getElementById("skin-3d-canvas");
+      const activeNameLabel = document.getElementById("skin-active-name");
+      const layerBtn = document.getElementById("skin-layer-btn");
+      const capeBtn = document.getElementById("skin-cape-btn");
+      const zoomOutBtn = document.getElementById("skin-zoom-out");
+      const zoomInBtn = document.getElementById("skin-zoom-in");
+      const resetCamBtn = document.getElementById("skin-reset-cam");
+      const uploadInput = document.getElementById("skin-upload-input");
+      const ignForm = document.getElementById("skin-ign-form");
+      const ignInput = document.getElementById("skin-ign-input");
+      const ignBtn = document.getElementById("skin-ign-btn");
+      const presetBtns = document.querySelectorAll(".skin-preset-btn");
+      const poseBtns = document.querySelectorAll(".skin-pose-btn");
+
+      if (!canvas || typeof THREE === "undefined") return null;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      } catch (err) {
+        return null;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      let camZ = 4.9;
+      camera.position.set(0, 1.25, camZ);
+      camera.lookAt(0, 1.0, 0);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.56));
+      scene.add(new THREE.HemisphereLight(0xf4f4f5, 0x09090b, 0.32));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 0.62);
+      keyLight.position.set(3.5, 5.5, 4.5);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.25);
+      rimLight.position.set(-4, 3, -5);
+      scene.add(rimLight);
+
+      // Subtle architectural floor grid & dark turntable disc
+      const studioGrid = new THREE.GridHelper(6, 16, 0x27272a, 0x18181b);
+      studioGrid.position.y = -0.13;
+      scene.add(studioGrid);
+
+      const pedestalGroup = new THREE.Group();
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.32, 1.4, 0.12, 40),
+        new THREE.MeshStandardMaterial({ color: 0x111113, roughness: 0.5, metalness: 0.4 })
+      );
+      disc.position.y = -0.06;
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(1.32, 1.35, 52),
+        new THREE.MeshBasicMaterial({ color: 0x52525b, side: THREE.DoubleSide })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.006;
+      pedestalGroup.add(disc, ring);
+      scene.add(pedestalGroup);
+
+      const px = 0.0625;
+      const charRoot = new THREE.Group();
+      scene.add(charRoot);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 24 * px, 0);
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 18 * px, 0);
+      const rightArmPivot = new THREE.Group();
+      rightArmPivot.position.set(-6 * px, 22 * px, 0);
+      const leftArmPivot = new THREE.Group();
+      leftArmPivot.position.set(6 * px, 22 * px, 0);
+      const rightLegPivot = new THREE.Group();
+      rightLegPivot.position.set(-2 * px, 12 * px, 0);
+      const leftLegPivot = new THREE.Group();
+      leftLegPivot.position.set(2 * px, 12 * px, 0);
+      const capePivot = new THREE.Group();
+      capePivot.position.set(0, 23.5 * px, -2.15 * px);
+
+      charRoot.add(headGroup, torsoGroup, rightArmPivot, leftArmPivot, rightLegPivot, leftLegPivot, capePivot);
+
+      let outerLayers = [];
+      let activePose = prefersReducedMotion ? "idle" : "walk";
+      let showOuterLayer = true;
+      let showCape = true;
+      let camRotY = 0.42;
+      let camRotX = 0.08;
+      let targetCamRotY = 0.42;
+      let targetCamRotX = 0.08;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function sliceFaceMat(sourceCanvas, sx, sy, sw, sh, isOuter = false) {
+        const faceC = document.createElement("canvas");
+        faceC.width = Math.max(1, sw);
+        faceC.height = Math.max(1, sh);
+        const fctx = faceC.getContext("2d");
+        fctx.imageSmoothingEnabled = false;
+        fctx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        const tex = new THREE.CanvasTexture(faceC);
+        tex.magFilter = THREE.NearestFilter;
+        tex.minFilter = THREE.NearestFilter;
+        return new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.85,
+          metalness: 0.05,
+          transparent: isOuter,
+          alphaTest: isOuter ? 0.15 : 0,
+          side: isOuter ? THREE.DoubleSide : THREE.FrontSide
+        });
+      }
+
+      function makeBoxPart(w, h, d, mats, offsetY = 0) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w * px, h * px, d * px), mats);
+        mesh.position.y = offsetY * px;
+        return mesh;
+      }
+
+      function clearGroup(grp) {
+        while (grp.children.length > 0) {
+          const obj = grp.children[0];
+          grp.remove(obj);
+          if (obj.geometry) obj.geometry.dispose();
+          if (Array.isArray(obj.material)) obj.material.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+          else if (obj.material) { if (obj.material.map) obj.material.map.dispose(); obj.material.dispose(); }
+        }
+      }
+
+      function buildCapeMesh(accentHex) {
+        clearGroup(capePivot);
+        const cc = document.createElement("canvas");
+        cc.width = 10;
+        cc.height = 16;
+        const cctx = cc.getContext("2d");
+        cctx.fillStyle = "#18181b";
+        cctx.fillRect(0, 0, 10, 16);
+        cctx.fillStyle = "#27272a";
+        cctx.fillRect(1, 1, 8, 14);
+        cctx.fillStyle = accentHex || "#7dd3fc";
+        cctx.fillRect(4, 4, 2, 7);
+        cctx.fillRect(3, 6, 4, 3);
+        cctx.fillStyle = "#fafafa";
+        cctx.fillRect(4, 6, 2, 2);
+
+        const tex = new THREE.CanvasTexture(cc);
+        tex.magFilter = THREE.NearestFilter;
+        tex.minFilter = THREE.NearestFilter;
+        const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, metalness: 0.1 });
+        const capeMesh = new THREE.Mesh(new THREE.BoxGeometry(10 * px, 16 * px, 0.8 * px), mat);
+        capeMesh.position.set(0, -8 * px, -0.45 * px);
+        capePivot.add(capeMesh);
+        capePivot.visible = showCape;
+      }
+      buildCapeMesh("#7dd3fc");
+
+      function applySkinCanvas(skinImgOrCanvas, labelText) {
+        const srcW = skinImgOrCanvas.width || 64;
+        const srcH = skinImgOrCanvas.height || 64;
+        const isLegacy32 = srcH <= srcW / 2;
+
+        const scale = srcW / 64;
+        const work = document.createElement("canvas");
+        work.width = 64 * scale;
+        work.height = 64 * scale;
+        const wctx = work.getContext("2d");
+        wctx.imageSmoothingEnabled = false;
+        wctx.drawImage(skinImgOrCanvas, 0, 0);
+
+        if (isLegacy32) {
+          const hw = Math.round(32 * scale);
+          const hh = Math.round(16 * scale);
+          const hx = Math.round(32 * scale);
+          const imgData = wctx.getImageData(hx, 0, hw, hh);
+          const d = imgData.data;
+          let hasAlpha = false;
+          for (let i = 3; i < d.length; i += 4) {
+            if (d[i] < 250) { hasAlpha = true; break; }
+          }
+          if (!hasAlpha) {
+            const bgR = d[0], bgG = d[1], bgB = d[2];
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i] === bgR && d[i + 1] === bgG && d[i + 2] === bgB) d[i + 3] = 0;
+            }
+            wctx.putImageData(imgData, hx, 0);
+          }
+        }
+
+        activeNameLabel.textContent = labelText;
+        [headGroup, torsoGroup, rightArmPivot, leftArmPivot, rightLegPivot, leftLegPivot].forEach(clearGroup);
+        outerLayers = [];
+        const S = (v) => Math.round(v * scale);
+
+        const headMats = [
+          sliceFaceMat(work, S(16), S(8), S(8), S(8)),
+          sliceFaceMat(work, S(0), S(8), S(8), S(8)),
+          sliceFaceMat(work, S(8), S(0), S(8), S(8)),
+          sliceFaceMat(work, S(16), S(0), S(8), S(8)),
+          sliceFaceMat(work, S(8), S(8), S(8), S(8)),
+          sliceFaceMat(work, S(24), S(8), S(8), S(8))
+        ];
+        headGroup.add(makeBoxPart(8, 8, 8, headMats, 4));
+
+        const hatMats = [
+          sliceFaceMat(work, S(48), S(8), S(8), S(8), true),
+          sliceFaceMat(work, S(32), S(8), S(8), S(8), true),
+          sliceFaceMat(work, S(40), S(0), S(8), S(8), true),
+          sliceFaceMat(work, S(48), S(0), S(8), S(8), true),
+          sliceFaceMat(work, S(40), S(8), S(8), S(8), true),
+          sliceFaceMat(work, S(56), S(8), S(8), S(8), true)
+        ];
+        const hatMesh = makeBoxPart(8.45, 8.45, 8.45, hatMats, 4);
+        hatMesh.visible = showOuterLayer;
+        headGroup.add(hatMesh);
+        outerLayers.push(hatMesh);
+
+        const torsoMats = [
+          sliceFaceMat(work, S(28), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(16), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(20), S(16), S(8), S(4)),
+          sliceFaceMat(work, S(28), S(16), S(8), S(4)),
+          sliceFaceMat(work, S(20), S(20), S(8), S(12)),
+          sliceFaceMat(work, S(32), S(20), S(8), S(12))
+        ];
+        torsoGroup.add(makeBoxPart(8, 12, 4, torsoMats, 0));
+
+        if (!isLegacy32) {
+          const jacketMats = [
+            sliceFaceMat(work, S(28), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(16), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(20), S(32), S(8), S(4), true),
+            sliceFaceMat(work, S(28), S(32), S(8), S(4), true),
+            sliceFaceMat(work, S(20), S(36), S(8), S(12), true),
+            sliceFaceMat(work, S(32), S(36), S(8), S(12), true)
+          ];
+          const jacketMesh = makeBoxPart(8.35, 12.35, 4.35, jacketMats, 0);
+          jacketMesh.visible = showOuterLayer;
+          torsoGroup.add(jacketMesh);
+          outerLayers.push(jacketMesh);
+        }
+
+        const rArmMats = [
+          sliceFaceMat(work, S(48), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(40), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(44), S(16), S(4), S(4)),
+          sliceFaceMat(work, S(48), S(16), S(4), S(4)),
+          sliceFaceMat(work, S(44), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(52), S(20), S(4), S(12))
+        ];
+        rightArmPivot.add(makeBoxPart(4, 12, 4, rArmMats, -4));
+        if (!isLegacy32) {
+          const rSleeveMats = [
+            sliceFaceMat(work, S(48), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(40), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(44), S(32), S(4), S(4), true),
+            sliceFaceMat(work, S(48), S(32), S(4), S(4), true),
+            sliceFaceMat(work, S(44), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(52), S(36), S(4), S(12), true)
+          ];
+          const rSleeve = makeBoxPart(4.35, 12.35, 4.35, rSleeveMats, -4);
+          rSleeve.visible = showOuterLayer;
+          rightArmPivot.add(rSleeve);
+          outerLayers.push(rSleeve);
+        }
+
+        const lArmMats = isLegacy32 ? rArmMats : [
+          sliceFaceMat(work, S(40), S(52), S(4), S(12)),
+          sliceFaceMat(work, S(32), S(52), S(4), S(12)),
+          sliceFaceMat(work, S(36), S(48), S(4), S(4)),
+          sliceFaceMat(work, S(40), S(48), S(4), S(4)),
+          sliceFaceMat(work, S(36), S(52), S(4), S(12)),
+          sliceFaceMat(work, S(44), S(52), S(4), S(12))
+        ];
+        leftArmPivot.add(makeBoxPart(4, 12, 4, lArmMats, -4));
+        if (!isLegacy32) {
+          const lSleeveMats = [
+            sliceFaceMat(work, S(56), S(52), S(4), S(12), true),
+            sliceFaceMat(work, S(48), S(52), S(4), S(12), true),
+            sliceFaceMat(work, S(52), S(48), S(4), S(4), true),
+            sliceFaceMat(work, S(56), S(48), S(4), S(4), true),
+            sliceFaceMat(work, S(52), S(52), S(4), S(12), true),
+            sliceFaceMat(work, S(60), S(52), S(4), S(12), true)
+          ];
+          const lSleeve = makeBoxPart(4.35, 12.35, 4.35, lSleeveMats, -4);
+          lSleeve.visible = showOuterLayer;
+          leftArmPivot.add(lSleeve);
+          outerLayers.push(lSleeve);
+        }
+
+        const rLegMats = [
+          sliceFaceMat(work, S(8), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(0), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(4), S(16), S(4), S(4)),
+          sliceFaceMat(work, S(8), S(16), S(4), S(4)),
+          sliceFaceMat(work, S(4), S(20), S(4), S(12)),
+          sliceFaceMat(work, S(12), S(20), S(4), S(12))
+        ];
+        rightLegPivot.add(makeBoxPart(4, 12, 4, rLegMats, -6));
+        if (!isLegacy32) {
+          const rPantMats = [
+            sliceFaceMat(work, S(8), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(0), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(4), S(32), S(4), S(4), true),
+            sliceFaceMat(work, S(8), S(32), S(4), S(4), true),
+            sliceFaceMat(work, S(4), S(36), S(4), S(12), true),
+            sliceFaceMat(work, S(12), S(36), S(4), S(12), true)
+          ];
+          const rPant = makeBoxPart(4.35, 12.35, 4.35, rPantMats, -6);
+          rPant.visible = showOuterLayer;
+          rightLegPivot.add(rPant);
+          outerLayers.push(rPant);
+        }
+
+        const lLegMats = isLegacy32 ? rLegMats : [
+          sliceFaceMat(work, S(24), S(52), S(4), S(12)),
+          sliceFaceMat(work, S(16), S(52), S(4), S(12)),
+          sliceFaceMat(work, S(20), S(48), S(4), S(4)),
+          sliceFaceMat(work, S(24), S(48), S(4), S(4)),
+          sliceFaceMat(work, S(20), S(52), S(4), S(12)),
+          sliceFaceMat(work, S(28), S(52), S(4), S(12))
+        ];
+        leftLegPivot.add(makeBoxPart(4, 12, 4, lLegMats, -6));
+        if (!isLegacy32) {
+          const lPantMats = [
+            sliceFaceMat(work, S(8), S(52), S(4), S(12), true),
+            sliceFaceMat(work, S(0), S(52), S(4), S(12), true),
+            sliceFaceMat(work, S(4), S(48), S(4), S(4), true),
+            sliceFaceMat(work, S(8), S(48), S(4), S(4), true),
+            sliceFaceMat(work, S(4), S(52), S(4), S(12), true),
+            sliceFaceMat(work, S(12), S(52), S(4), S(12), true)
+          ];
+          const lPant = makeBoxPart(4.35, 12.35, 4.35, lPantMats, -6);
+          lPant.visible = showOuterLayer;
+          leftLegPivot.add(lPant);
+          outerLayers.push(lPant);
+        }
+      }
+
+      const STUDIO_SKIN_PALETTES = {
+        cyber: {
+          skin: "#dfac87", skinShadow: "#c28761", skinDeep: "#a16a48",
+          hair1: "#18181b", hair2: "#27272a", hair3: "#09090b",
+          suit: "#27272a", suitLight: "#3f3f46", suitDark: "#18181b",
+          accent: "#7dd3fc", accentDim: "#38bdf8", visor: "#bae6fd",
+          pants: "#1f1f23", pantsDark: "#141417", boots: "#09090b",
+          label: "Preset: Cyber Knight"
+        },
+        emerald: {
+          skin: "#d6a47e", skinShadow: "#b57f59", skinDeep: "#92613f",
+          hair1: "#19382c", hair2: "#245240", hair3: "#0f241b",
+          suit: "#152b23", suitLight: "#214437", suitDark: "#0c1b15",
+          accent: "#34d399", accentDim: "#10b981", visor: "#6ee7b7",
+          pants: "#142620", pantsDark: "#0b1814", boots: "#08120e",
+          label: "Preset: Emerald Warden"
+        },
+        solar: {
+          skin: "#c58e69", skinShadow: "#a16b48", skinDeep: "#7e5033",
+          hair1: "#292524", hair2: "#44403c", hair3: "#1c1917",
+          suit: "#26262a", suitLight: "#3a3a40", suitDark: "#18181b",
+          accent: "#fbbf24", accentDim: "#d97706", visor: "#fde68a",
+          pants: "#202024", pantsDark: "#141417", boots: "#0c0c0e",
+          label: "Preset: Solar Striker"
+        },
+        phantom: {
+          skin: "#e7b999", skinShadow: "#c89471", skinDeep: "#a37050",
+          hair1: "#1e293b", hair2: "#334155", hair3: "#0f172a",
+          suit: "#1d3557", suitLight: "#2b4b78", suitDark: "#11223a",
+          accent: "#93c5fd", accentDim: "#3b82f6", visor: "#bfdbfe",
+          pants: "#182842", pantsDark: "#0f1a2d", boots: "#0a111f",
+          label: "Preset: Frost Ronin"
+        }
+      };
+
+      function createShadedPresetCanvas(presetKey) {
+        const p = STUDIO_SKIN_PALETTES[presetKey] || STUDIO_SKIN_PALETTES.cyber;
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const ctx = c.getContext("2d");
+        const px1 = (x, y, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, 1, 1); };
+        const rect = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+        for (let y = 0; y < 16; y++) {
+          for (let x = 0; x < 32; x++) {
+            const hash = ((x * 7 + y * 13) % 5);
+            px1(x, y, hash === 0 ? p.hair2 : hash === 1 ? p.hair3 : p.hair1);
+          }
+        }
+        rect(8, 8, 8, 8, p.skin);
+        rect(8, 8, 8, 2, p.hair1);
+        px1(8, 10, p.hair2); px1(9, 10, p.hair1); px1(14, 10, p.hair1); px1(15, 10, p.hair2);
+        rect(8, 11, 1, 2, p.skinShadow); rect(15, 11, 1, 2, p.skinShadow);
+        rect(8, 15, 8, 1, p.skinShadow);
+        rect(9, 11, 2, 1, p.skinShadow); rect(13, 11, 2, 1, p.skinShadow);
+        px1(9, 12, "#f8fafc"); px1(10, 12, p.accent);
+        px1(13, 12, p.accent); px1(14, 12, "#f8fafc");
+        rect(11, 13, 2, 1, p.skinShadow);
+        rect(11, 14, 2, 1, p.skinDeep);
+
+        rect(40, 8, 8, 2, p.suitLight);
+        px1(41, 8, p.accentDim); px1(46, 8, p.accentDim);
+        rect(32, 10, 8, 3, p.suitDark); rect(35, 11, 2, 2, p.accent);
+        rect(48, 10, 8, 3, p.suitDark); rect(51, 11, 2, 2, p.accent);
+        rect(40, 10, 8, 1, p.suitDark);
+        rect(41, 10, 6, 1, p.visor);
+
+        rect(16, 16, 24, 16, p.suit);
+        rect(16, 20, 4, 12, p.suitDark); rect(28, 20, 4, 12, p.suitDark);
+        rect(21, 20, 6, 10, p.suitLight);
+        rect(22, 20, 4, 2, p.suitDark);
+        rect(23, 23, 2, 3, p.accent);
+        px1(23, 24, "#ffffff");
+        rect(16, 29, 24, 2, p.suitDark);
+        rect(23, 29, 2, 2, p.accent);
+        rect(34, 22, 4, 5, p.suitDark);
+        rect(35, 23, 2, 3, p.accentDim);
+
+        rect(20, 36, 2, 11, p.suitLight);
+        rect(26, 36, 2, 11, p.suitLight);
+        rect(20, 46, 8, 2, p.accentDim);
+        rect(32, 36, 8, 2, p.suitLight);
+
+        for (const [ax, ay, sx, sy] of [[40, 16, 40, 32], [32, 48, 48, 48]]) {
+          rect(ax, ay, 16, 16, p.suit);
+          rect(ax, ay + 4, 16, 2, p.suitLight);
+          rect(ax, ay + 6, 16, 1, p.accent);
+          rect(ax, ay + 12, 16, 1, p.suitDark);
+          rect(ax, ay + 13, 16, 3, p.skin);
+          rect(ax, ay + 13, 16, 1, p.skinShadow);
+          rect(sx, sy + 4, 16, 3, p.suitLight);
+          rect(sx, sy + 12, 16, 2, p.suitDark);
+          rect(sx + 4, sy + 14, 4, 1, p.accentDim);
+        }
+
+        for (const [lx, ly, pxCoord, pyCoord] of [[0, 16, 0, 32], [16, 48, 0, 48]]) {
+          rect(lx, ly, 16, 16, p.pants);
+          rect(lx, ly + 4, 16, 1, p.pantsDark);
+          rect(lx + 4, ly + 8, 4, 2, p.suitLight);
+          rect(lx + 4, ly + 9, 4, 1, p.accentDim);
+          rect(lx, ly + 12, 16, 4, p.boots);
+          rect(lx, ly + 15, 16, 1, "#05070c");
+          rect(pxCoord, pyCoord + 11, 16, 2, p.suitLight);
+          rect(pxCoord + 4, pyCoord + 12, 4, 1, p.accent);
+        }
+
+        return { canvas: c, meta: p };
+      }
+
+      document.querySelectorAll("[data-face-preview]").forEach(faceCanvas => {
+        const key = faceCanvas.getAttribute("data-face-preview");
+        const { canvas: fullSheet } = createShadedPresetCanvas(key);
+        const fctx = faceCanvas.getContext("2d");
+        fctx.imageSmoothingEnabled = false;
+        fctx.drawImage(fullSheet, 8, 8, 8, 8, 0, 0, 8, 8);
+        fctx.drawImage(fullSheet, 40, 8, 8, 8, 0, 0, 8, 8);
+      });
+
+      function buildPresetSkin(presetKey) {
+        const { canvas: c, meta } = createShadedPresetCanvas(presetKey);
+        buildCapeMesh(meta.accent);
+        applySkinCanvas(c, meta.label);
+      }
+
+      function loadSkinByIGN(username) {
+        const clean = username.trim().replace(/[^a-zA-Z0-9_]/g, "");
+        if (!clean) {
+          showToast("Enter a valid Minecraft username");
+          return;
+        }
+        ignBtn.disabled = true;
+        ignBtn.textContent = "Loading...";
+
+        const tryLoad = (urls, idx) => {
+          if (idx >= urls.length) {
+            ignBtn.disabled = false;
+            ignBtn.textContent = "Load";
+            showToast(`Could not load skin for "${clean}"`);
+            return;
+          }
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            ignBtn.disabled = false;
+            ignBtn.textContent = "Load";
+            presetBtns.forEach(b => {
+              b.className = "skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20 flex items-center gap-2.5";
+            });
+            applySkinCanvas(img, `IGN: ${clean}`);
+            lastSkinLabel = `IGN: ${clean}`;
+            showToast(`Loaded skin for ${clean}`);
+          };
+          img.onerror = () => tryLoad(urls, idx + 1);
+          img.src = urls[idx];
+        };
+
+        tryLoad([
+          `https://mc-heads.net/skin/${encodeURIComponent(clean)}`,
+          `https://minotar.net/skin/${encodeURIComponent(clean)}`
+        ], 0);
+      }
+
+      if (ignForm) {
+        ignForm.addEventListener("submit", e => {
+          e.preventDefault();
+          loadSkinByIGN(ignInput.value);
+        });
+      }
+
+      // 3D PvP Sword Builder
+      const swordGroup = new THREE.Group();
+      swordGroup.visible = false;
+      swordGroup.position.set(0, 1.15, 0);
+      scene.add(swordGroup);
+
+      let labMode = "skin";
+      let swordThemeKey = "crystal";
+      let swordLength = "short";
+      let swordGlint = true;
+      let lastSkinLabel = "Preset: Cyber Knight";
+
+      const SWORD_THEMES = {
+        crystal: { edge: 0xbae6fd, core: 0x38bdf8, guard: 0x27272a, hilt: 0x78350f, pommel: 0x7dd3fc, name: "Crystal Ice Sword" },
+        emerald: { edge: 0x6ee7b7, core: 0x10b981, guard: 0x27272a, hilt: 0x713f12, pommel: 0x34d399, name: "Emerald Fang Sword" },
+        solar:   { edge: 0xfde68a, core: 0xd97706, guard: 0x27272a, hilt: 0x7c2d12, pommel: 0xfbbf24, name: "Solar Gold Sword" },
+        crimson: { edge: 0xfda4af, core: 0xe11d48, guard: 0x18181b, hilt: 0x451a03, pommel: 0xf43f5e, name: "Crimson Ruby Sword" }
+      };
+
+      const swordMats = [];
+      function buildSwordModel() {
+        clearGroup(swordGroup);
+        swordMats.length = 0;
+
+        const st = SWORD_THEMES[swordThemeKey] || SWORD_THEMES.crystal;
+        const unit = 0.13;
+        const makeVoxelMat = (hex, glow = 0.1) => {
+          const mat = new THREE.MeshStandardMaterial({
+            color: hex,
+            metalness: 0.45,
+            roughness: 0.3,
+            emissive: swordGlint ? hex : 0x000000,
+            emissiveIntensity: swordGlint ? glow : 0
+          });
+          swordMats.push({ mat, baseGlow: glow });
+          return mat;
+        };
+
+        const edgeMat = makeVoxelMat(st.edge, 0.25);
+        const coreMat = makeVoxelMat(st.core, 0.14);
+        const guardMat = makeVoxelMat(st.guard, 0.04);
+        const hiltMat = makeVoxelMat(st.hilt, 0.01);
+        const pommelMat = makeVoxelMat(st.pommel, 0.3);
+
+        const addPixel = (gx, gy, mat, depth = 1) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(unit, unit, unit * depth), mat);
+          m.position.set(gx * unit, gy * unit, 0);
+          swordGroup.add(m);
+        };
+
+        addPixel(-5, -5, pommelMat, 1.3);
+        addPixel(-4, -4, hiltMat, 1.1);
+        addPixel(-3, -3, hiltMat, 1.1);
+        addPixel(-4, -1, guardMat, 1.4);
+        addPixel(-3, -2, guardMat, 1.4);
+        addPixel(-2, -2, guardMat, 1.4);
+        addPixel(-1, -3, guardMat, 1.4);
+        addPixel(-2, -4, guardMat, 1.4);
+
+        const steps = swordLength === "short" ? 6 : 9;
+        for (let i = 0; i < steps; i++) {
+          const bx = -1 + i;
+          const by = -1 + i;
+          addPixel(bx, by, coreMat, 1.2);
+          addPixel(bx - 1, by, edgeMat, 0.85);
+          addPixel(bx, by - 1, edgeMat, 0.85);
+        }
+        const tx = -1 + steps;
+        const ty = -1 + steps;
+        addPixel(tx, ty, edgeMat, 0.9);
+        addPixel(tx - 1, ty, edgeMat, 0.8);
+        addPixel(tx, ty - 1, edgeMat, 0.8);
+
+        swordGroup.rotation.z = Math.PI / 4;
+        if (labMode === "sword") activeNameLabel.textContent = st.name;
+      }
+
+      buildPresetSkin("cyber");
+      buildSwordModel();
+
+      const labModeBtns = document.querySelectorAll(".lab-mode-btn");
+      const skinControlsPanel = document.getElementById("skin-controls-panel");
+      const swordControlsPanel = document.getElementById("sword-controls-panel");
+      const swordGlintBtn = document.getElementById("sword-glint-btn");
+      const labOrderCtaLabel = document.getElementById("lab-order-cta-label");
+      const swordThemeBtns = document.querySelectorAll(".sword-theme-btn");
+      const swordLenBtns = document.querySelectorAll(".sword-len-btn");
+
+      function setLabMode(mode) {
+        labMode = mode;
+        const isSword = mode === "sword";
+        charRoot.visible = !isSword;
+        swordGroup.visible = isSword;
+
+        skinControlsPanel.classList.toggle("hidden", isSword);
+        swordControlsPanel.classList.toggle("hidden", !isSword);
+        layerBtn.classList.toggle("hidden", isSword);
+        capeBtn.classList.toggle("hidden", isSword);
+        swordGlintBtn.classList.toggle("hidden", !isSword);
+
+        labModeBtns.forEach(b => {
+          const on = b.getAttribute("data-lab-mode") === mode;
+          b.setAttribute("aria-selected", String(on));
+          b.className = on
+            ? "lab-mode-btn px-3.5 py-1.5 rounded-md text-xs font-medium bg-white text-zinc-950 transition-colors"
+            : "lab-mode-btn px-3.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-white transition-colors";
+        });
+
+        if (isSword) {
+          activeNameLabel.textContent = SWORD_THEMES[swordThemeKey].name;
+          labOrderCtaLabel.textContent = "Add Texture Pack to Estimate (from €4)";
+        } else {
+          activeNameLabel.textContent = lastSkinLabel;
+          labOrderCtaLabel.textContent = "Add Custom Skin to Estimate (from €2)";
+        }
+      }
+
+      labModeBtns.forEach(btn => btn.addEventListener("click", () => setLabMode(btn.getAttribute("data-lab-mode"))));
+
+      swordThemeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          swordThemeKey = btn.getAttribute("data-sword-theme");
+          swordThemeBtns.forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? "sword-theme-btn p-3 rounded-lg border text-left transition-colors bg-white/[0.07] border-white/25 text-white"
+              : "sword-theme-btn p-3 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20";
+          });
+          buildSwordModel();
+        });
+      });
+
+      swordLenBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          swordLength = btn.getAttribute("data-sword-length");
+          swordLenBtns.forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? "sword-len-btn py-2 px-3 rounded-lg text-xs font-medium border bg-white/10 text-white border-white/20"
+              : "sword-len-btn py-2 px-3 rounded-lg text-xs font-medium border bg-studio-bg text-zinc-400 border-white/[0.08] hover:text-white";
+          });
+          buildSwordModel();
+        });
+      });
+
+      swordGlintBtn.addEventListener("click", () => {
+        swordGlint = !swordGlint;
+        swordGlintBtn.textContent = swordGlint ? "Glint: On" : "Glint: Off";
+        swordGlintBtn.setAttribute("aria-pressed", String(swordGlint));
+        buildSwordModel();
+      });
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-skin-preset");
+          presetBtns.forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? "skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-white/[0.07] border-white/25 text-white flex items-center gap-2.5"
+              : "skin-preset-btn p-2.5 rounded-lg border text-left transition-colors bg-studio-bg border-white/[0.08] text-zinc-300 hover:border-white/20 flex items-center gap-2.5";
+          });
+          buildPresetSkin(key);
+          lastSkinLabel = activeNameLabel.textContent;
+        });
+      });
+
+      poseBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activePose = btn.getAttribute("data-skin-pose");
+          poseBtns.forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? "skin-pose-btn py-1.5 px-2 rounded-md text-xs font-medium bg-white/10 text-white border border-white/20"
+              : "skin-pose-btn py-1.5 px-2 rounded-md text-xs font-medium bg-studio-bg text-zinc-400 border border-white/[0.08] hover:text-white";
+          });
+        });
+      });
+
+      layerBtn.addEventListener("click", () => {
+        showOuterLayer = !showOuterLayer;
+        outerLayers.forEach(m => { m.visible = showOuterLayer; });
+        layerBtn.textContent = showOuterLayer ? "Layers: On" : "Layers: Off";
+        layerBtn.setAttribute("aria-pressed", String(showOuterLayer));
+      });
+
+      capeBtn.addEventListener("click", () => {
+        showCape = !showCape;
+        capePivot.visible = showCape;
+        capeBtn.textContent = showCape ? "Cape: On" : "Cape: Off";
+        capeBtn.setAttribute("aria-pressed", String(showCape));
+      });
+
+      zoomInBtn.addEventListener("click", () => { camZ = Math.max(3.2, camZ - 0.55); });
+      zoomOutBtn.addEventListener("click", () => { camZ = Math.min(7.0, camZ + 0.55); });
+      resetCamBtn.addEventListener("click", () => {
+        targetCamRotY = 0.42;
+        targetCamRotX = 0.08;
+        camZ = 4.9;
+      });
+
+      uploadInput.addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            applySkinCanvas(img, `PNG: ${file.name}`);
+            lastSkinLabel = `PNG: ${file.name}`;
+            showToast(`Loaded ${file.name}`);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      canvas.addEventListener("pointerdown", e => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove", e => {
+        if (!isDragging) return;
+        targetCamRotY += (e.clientX - lastX) * 0.012;
+        targetCamRotX = Math.max(-0.55, Math.min(0.65, targetCamRotX + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+      canvas.addEventListener("pointerup", () => { isDragging = false; });
+      canvas.addEventListener("pointercancel", () => { isDragging = false; });
+
+      function resize() {
+        const parent = canvas.parentElement;
+        if (!parent) return;
+        const w = parent.clientWidth || 400;
+        const h = parent.clientHeight || 400;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas.parentElement);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        if ((activePose === "spin" || labMode === "sword") && !isDragging && !prefersReducedMotion) {
+          targetCamRotY += labMode === "sword" ? 0.008 : 0.012;
+        }
+
+        camera.position.z += (camZ - camera.position.z) * 0.12;
+        camRotY += (targetCamRotY - camRotY) * 0.12;
+        camRotX += (targetCamRotX - camRotX) * 0.12;
+        charRoot.rotation.y = camRotY;
+        charRoot.rotation.x = camRotX * 0.45;
+        swordGroup.rotation.y = camRotY;
+        swordGroup.rotation.x = camRotX * 0.45;
+        swordGroup.position.y = 1.15 + (prefersReducedMotion ? 0 : Math.sin(t * 2.2) * 0.07);
+        pedestalGroup.rotation.y = camRotY;
+
+        if (labMode === "sword" && swordGlint && !prefersReducedMotion) {
+          const pulse = 0.75 + Math.sin(t * 3.5) * 0.35;
+          swordMats.forEach(item => { item.mat.emissiveIntensity = item.baseGlow * pulse; });
+        }
+
+        if (activePose === "walk") {
+          const swing = Math.sin(t * 4.2) * 0.55;
+          rightArmPivot.rotation.set(swing, 0, 0.05);
+          leftArmPivot.rotation.set(-swing, 0, -0.05);
+          rightLegPivot.rotation.x = -swing;
+          leftLegPivot.rotation.x = swing;
+          headGroup.rotation.y = Math.sin(t * 1.4) * 0.1;
+          capePivot.rotation.x = 0.22 + Math.abs(Math.sin(t * 4.2)) * 0.18;
+        } else if (activePose === "wave") {
+          rightArmPivot.rotation.set(-2.5 + Math.sin(t * 6) * 0.3, 0, -0.25);
+          leftArmPivot.rotation.set(0, 0, -0.06);
+          rightLegPivot.rotation.x = 0;
+          leftLegPivot.rotation.x = 0;
+          headGroup.rotation.y = Math.sin(t * 2) * 0.14;
+          capePivot.rotation.x = 0.12 + Math.sin(t * 2.2) * 0.04;
+        } else {
+          const breathe = prefersReducedMotion ? 0 : Math.sin(t * 2.0) * 0.04;
+          rightArmPivot.rotation.set(breathe, 0, 0.05);
+          leftArmPivot.rotation.set(-breathe, 0, -0.05);
+          rightLegPivot.rotation.x = 0;
+          leftLegPivot.rotation.x = 0;
+          headGroup.rotation.y = prefersReducedMotion ? 0 : Math.sin(t * 0.9) * 0.08;
+          capePivot.rotation.x = 0.1 + (prefersReducedMotion ? 0 : Math.sin(t * 1.8) * 0.04);
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      return { getMode: () => labMode };
+    }
+  </script>
+</body>
+
+</html>
